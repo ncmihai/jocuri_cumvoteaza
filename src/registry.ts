@@ -1,0 +1,15 @@
+import type { GameMeta } from "./types";
+
+export const GAMES: readonly GameMeta[] = [
+  {
+    slug: "coalitie",
+    title: { ro: "Coaliția", en: "The coalition" },
+    blurb: {
+      ro: "Alege partidele, vezi dacă strâng majoritatea și cum se împart ministerele.",
+      en: "Pick the parties, see whether they reach a majority and how the ministries are shared out.",
+    },
+    minutes: 3,
+    style: "board",
+    since: "0.1.0",
+  },
+];
