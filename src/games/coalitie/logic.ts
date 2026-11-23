@@ -36,6 +36,9 @@ export function investitureOutcome(
   return { outcome, coalition, withSupport, needed };
 }
 
+/** Relative gap under which two D'Hondt cross-products count as equal (float noise, not a real difference). */
+const QUOTIENT_TOLERANCE = 1e-9;
+
 /**
  * The parties that take each seat, in the order D'Hondt hands them out.
  * Only weights above zero take part, so with no such weight the sequence is
@@ -54,7 +57,11 @@ function dhondtSequence(weights: Record<string, number>, seats: number): string[
     let best = entries[0]!;
     for (const candidate of entries) {
       // candidate quotient > best quotient, cross-multiplied to avoid dividing.
-      if (candidate.weight * (best.won + 1) > best.weight * (candidate.won + 1)) {
+      // Products that differ only by float noise are a tie: the earlier entry
+      // (higher weight, then id) keeps the seat.
+      const p = candidate.weight * (best.won + 1);
+      const q = best.weight * (candidate.won + 1);
+      if (p > q && p - q > QUOTIENT_TOLERANCE * Math.max(Math.abs(p), Math.abs(q))) {
         best = candidate;
       }
     }
@@ -134,12 +141,23 @@ export function autoAssign(
   return result;
 }
 
-/** Seats descending, then shortName in Romanian collation. Returns a new array. */
-export function sortParties<T extends { shortName: string }>(
+/**
+ * Seats descending, then shortName in Romanian collation, then id ascending
+ * (code-unit order), so the result never depends on the input order.
+ * Returns a new array.
+ */
+export function sortParties<T extends { shortName: string; id?: string }>(
   parties: T[],
   seatsOf: (p: T) => number,
 ): T[] {
   return [...parties].sort(
-    (a, b) => seatsOf(b) - seatsOf(a) || a.shortName.localeCompare(b.shortName, "ro"),
+    (a, b) =>
+      seatsOf(b) - seatsOf(a) ||
+      a.shortName.localeCompare(b.shortName, "ro") ||
+      compareIds(a.id ?? "", b.id ?? ""),
   );
+}
+
+function compareIds(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
 }

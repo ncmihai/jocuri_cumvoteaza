@@ -40,6 +40,13 @@ describe("dhondt", () => {
     expect(dhondt({ a: 5, b: 5, c: 5 }, 2)).toEqual({ a: 1, b: 1, c: 0 });
   });
 
+  it("does not let float noise decide a tie between exact quotients", () => {
+    // 15.6 / 3 and 5.2 / 1 are the same quotient; 5.2 * 3 is 15.600000000000001
+    // in floating point, so a strict comparison would hand the third seat to "small".
+    expect(dhondt({ big: 15.6, small: 5.2 }, 3)).toEqual({ big: 3, small: 0 });
+    expect(dhondt({ small: 5.2, big: 15.6 }, 3)).toEqual({ big: 3, small: 0 });
+  });
+
   it("gives no seats, and does not throw, when every weight is zero", () => {
     expect(dhondt({ A: 0, B: 0 }, 5)).toEqual({ A: 0, B: 0 });
   });
@@ -128,6 +135,10 @@ describe("seatsFromShares", () => {
       5,
     );
     expect(out).toEqual({ A: 5, B: 0 });
+  });
+
+  it("lets a single list at exactly the threshold qualify", () => {
+    expect(seatsFromShares([{ id: "A", share: 5, allianceMembers: 1 }], 10)).toEqual({ A: 10 });
   });
 
   it("gives zero to everyone, and does not throw, when no list qualifies", () => {
@@ -264,6 +275,14 @@ describe("sortParties", () => {
       seatsOf,
     );
     expect(sorted.map((p) => p.shortName)).toEqual(["SY", "ȘX", "T"]);
+  });
+
+  it("breaks a tie on seats and shortName by id ascending, whatever the input order", () => {
+    const equal = () => 7;
+    const a = { id: "a", shortName: "X" };
+    const b = { id: "b", shortName: "X" };
+    expect(sortParties([a, b], equal).map((p) => p.id)).toEqual(["a", "b"]);
+    expect(sortParties([b, a], equal).map((p) => p.id)).toEqual(["a", "b"]);
   });
 
   it("does not mutate its input", () => {
