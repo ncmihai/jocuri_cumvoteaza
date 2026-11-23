@@ -8,3 +8,5 @@ export type {
   SeatParty,
   SimList,
 } from "./games/coalitie/types";
+export { CoalitieIstoric } from "./games/coalitie/CoalitieIstoric";
+export type { CoalitieIstoricProps } from "./games/coalitie/CoalitieIstoric";

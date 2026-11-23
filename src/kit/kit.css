@@ -120,7 +120,8 @@
 }
 
 .jc-root .jc-chip[aria-pressed="true"]::before {
-  content: "\2713\00a0";
+  /* The tick is decoration for the eye; the empty alternative keeps it out of the accessible name. */
+  content: "\2713\00a0" / "";
 }
 
 .jc-root .jc-button:disabled,
@@ -176,6 +177,93 @@
 .jc-root .jc-seat-empty {
   fill: none;
   stroke-opacity: 0.35;
+}
+
+/* Game screens: picker, chips, results, lists. */
+.jc-root .jc-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.jc-root .jc-fieldgroup {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.jc-root .jc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.jc-root .jc-muted {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+.jc-root .jc-chips {
+  margin: 0.5rem 0 1rem;
+}
+
+.jc-root .jc-chip-swatch {
+  display: inline-block;
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.4em;
+  border: 2px solid var(--jc-ink);
+  border-radius: 50%;
+  vertical-align: -0.1em;
+}
+
+.jc-root .jc-chip-seats {
+  margin-left: 0.5em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.jc-root .jc-headline {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.jc-root .jc-status {
+  margin: 0.25rem 0 0.5rem;
+  font-weight: 700;
+}
+
+.jc-root .jc-subheading {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.jc-root .jc-list {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.jc-root .jc-item {
+  margin: 0.25rem 0;
+}
+
+.jc-root .jc-link {
+  color: var(--jc-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.jc-root .jc-link:focus-visible {
+  outline: 3px solid var(--jc-brand);
+  outline-offset: 2px;
 }
 
 /* Text for screen readers only. */
