@@ -195,6 +195,8 @@ export interface Simulation {
   total: number;
   /** Some list or the minorities' block has the coalition role. */
   hasCoalition: boolean;
+  /** Some list or the minorities' block has the support role. */
+  hasSupport: boolean;
   outcome: ReturnType<typeof investitureOutcome>;
 }
 
@@ -228,6 +230,7 @@ export function simulate(state: SimState, data: CoalitionSimData): Simulation {
     ...byRole,
     total,
     hasCoalition: Object.values(roles).includes("coalition"),
+    hasSupport: Object.values(roles).includes("support"),
     outcome: investitureOutcome(joint, roles, total),
   };
 }

@@ -40,6 +40,10 @@ export const T = {
     en: "Joint sitting, coalition seats",
   },
   nothingPicked: { ro: "Nu ai ales încă niciun partid.", en: "You have not picked any party yet." },
+  onlySupporters: {
+    ro: "Niciun partid în coaliție, doar susținători.",
+    en: "No party in the coalition, only supporters.",
+  },
   headline: {
     ro: "Coaliția are {n} din {needed} voturi necesare la învestire.",
     en: "The coalition has {n} of the {needed} votes needed at the investiture.",

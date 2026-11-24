@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Locale } from "../../types";
 import { simulareFixture } from "./__fixtures__/simulare";
 import { CoalitieSimulare } from "./CoalitieSimulare";
@@ -99,6 +99,87 @@ describe("CoalitieSimulare: the start", () => {
     expect(labelled()).toEqual(["Procent: Unu", "Procent: Doi", "Procent: Trei", "Procent: Patru", "Procent: Altele"]);
     fireEvent.pointerUp(window);
     expect(labelled()).toEqual(["Procent: Patru", "Procent: Doi", "Procent: Trei", "Procent: Unu", "Procent: Altele"]);
+  });
+
+  it("moves in steps of 0.01, so a real two-decimal share shows as it is and raises no badge", () => {
+    setup({ lists: simulareFixture.lists.map((l) => (l.id === "l1" ? { ...l, share: 22.65 } : l)) });
+    expect(slider("Unu").step).toBe("0.01");
+    expect(slider("Unu").value).toBe("22.65");
+    expect(within(slider("Unu").closest("li")!).getByText("22,65%")).toBeTruthy();
+    expect(badge()).toBeNull();
+  });
+
+  describe("the release listeners of a drag", () => {
+    const RELEASES = ["pointerup", "pointercancel"];
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+    const spy = (name: "addEventListener" | "removeEventListener") =>
+      vi.spyOn(window, name).mockName(name);
+    const releaseCalls = (mock: ReturnType<typeof spy>) =>
+      mock.mock.calls.filter(([type]) => RELEASES.includes(type as string));
+    /** Every release listener added is also removed, with the same handler. */
+    function expectNoneLeft(add: ReturnType<typeof spy>, remove: ReturnType<typeof spy>) {
+      const added = releaseCalls(add);
+      const removed = releaseCalls(remove);
+      expect(added.length).toBeGreaterThan(0);
+      for (const [type, handler] of added) {
+        expect(
+          removed.some(([t, h]) => t === type && h === handler),
+          `${String(type)} listener removed`,
+        ).toBe(true);
+      }
+    }
+
+    it("are removed together when pointerup fires", () => {
+      setup();
+      const add = spy("addEventListener");
+      const remove = spy("removeEventListener");
+      fireEvent.pointerDown(slider("Unu"));
+      expect(releaseCalls(add).map(([type]) => type).sort()).toEqual(["pointercancel", "pointerup"]);
+      fireEvent.pointerUp(window);
+      expectNoneLeft(add, remove);
+    });
+
+    it("are removed together when pointercancel fires, so the pointerup one does not stay behind", () => {
+      setup();
+      const add = spy("addEventListener");
+      const remove = spy("removeEventListener");
+      fireEvent.pointerDown(slider("Unu"));
+      fireEvent.pointerCancel(window);
+      expectNoneLeft(add, remove);
+    });
+
+    it("do not pile up when a second drag starts before the first ended", () => {
+      setup();
+      const add = spy("addEventListener");
+      const remove = spy("removeEventListener");
+      fireEvent.pointerDown(slider("Unu"));
+      fireEvent.pointerDown(slider("Doi"));
+      fireEvent.pointerUp(window);
+      expectNoneLeft(add, remove);
+    });
+
+    it("are removed when the game unmounts in the middle of a drag", () => {
+      const { unmount } = setup();
+      const add = spy("addEventListener");
+      const remove = spy("removeEventListener");
+      fireEvent.pointerDown(slider("Unu"));
+      unmount();
+      expectNoneLeft(add, remove);
+    });
+
+    it("leave the order unfrozen after pointercancel", () => {
+      setup();
+      const labelled = () =>
+        screen.getAllByRole("slider").map((s) => (s as HTMLInputElement).labels?.[0]?.textContent);
+      fireEvent.pointerDown(slider("Unu"));
+      moveShare("Unu", 10);
+      moveShare("Patru", 36);
+      expect(labelled()[0]).toBe("Procent: Unu");
+      fireEvent.pointerCancel(window);
+      expect(labelled()[0]).toBe("Procent: Patru");
+    });
   });
 
   it("shows the source links", () => {
@@ -326,8 +407,35 @@ describe("CoalitieSimulare: roles and the outcome", () => {
     await user.click(roleRadio("Unu", "Sprijin"));
     await user.click(roleRadio("Doi", "Sprijin"));
     expect(screen.getByText("Coaliția are 0 din 234 voturi necesare la învestire.")).toBeTruthy();
-    expect(screen.getByText("Nu ai ales încă niciun partid.")).toBeTruthy();
+    expect(screen.getByText("Niciun partid în coaliție, doar susținători.")).toBeTruthy();
+    expect(screen.queryByText("Nu ai ales încă niciun partid.")).toBeNull();
     expect(screen.queryByText(/Guvern minoritar/)).toBeNull();
+  });
+
+  it("says the same when only the minorities support and nobody is in the coalition, in English too", async () => {
+    const { user } = setup({}, "en");
+    expect(screen.getByText("You have not picked any party yet.")).toBeTruthy();
+    await user.click(
+      within(screen.getByRole("radiogroup", { name: "Role: National minorities" })).getByRole("radio", { name: "Support" }),
+    );
+    expect(screen.getByText("No party in the coalition, only supporters.")).toBeTruthy();
+    expect(screen.queryByText("You have not picked any party yet.")).toBeNull();
+  });
+
+  it("goes back to 'not picked yet' when the support role is taken away", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Unu", "Sprijin"));
+    expect(screen.getByText("Niciun partid în coaliție, doar susținători.")).toBeTruthy();
+    await user.click(roleRadio("Unu", "Opoziție"));
+    expect(screen.getByText("Nu ai ales încă niciun partid.")).toBeTruthy();
+  });
+
+  it("leaves the coalition's own status line when a party is in the coalition and another supports", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Trei", "Coaliție"));
+    await user.click(roleRadio("Doi", "Sprijin"));
+    expect(screen.queryByText("Niciun partid în coaliție, doar susținători.")).toBeNull();
+    expect(screen.queryByText("Nu ai ales încă niciun partid.")).toBeNull();
   });
 
   it("fails for a coalition whose list falls under the threshold, with no division by zero", async () => {

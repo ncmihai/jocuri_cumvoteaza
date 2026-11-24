@@ -378,6 +378,17 @@ describe("simulate", () => {
     expect(sim.given).toEqual({ deputies: 0, senate: 0 });
   });
 
+  it("says whether some party or the minorities hold the support role", () => {
+    let state = initialState(data);
+    expect(simulate(state, data).hasSupport).toBe(false);
+    state = setRole(state, "l2", "support");
+    expect(simulate(state, data).hasSupport).toBe(true);
+    state = setRole(state, "l2", "opposition");
+    state = setRole(state, MINORITIES_ID, "support");
+    expect(simulate(state, data).hasSupport).toBe(true);
+    expect(simulate(setRole(state, "l1", "coalition"), data)).toMatchObject({ hasCoalition: true, hasSupport: true });
+  });
+
   it("does not depend on role keys of lists that do not exist", () => {
     expect(setRole(initialState(data), "nobody", "coalition")).toEqual(initialState(data));
   });

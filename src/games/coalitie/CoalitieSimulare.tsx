@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Box } from "../../kit/Box";
 import { Hemicycle } from "../../kit/Hemicycle";
 import { partyColor } from "../../kit/color";
@@ -37,8 +37,8 @@ const ROLES: Array<{ role: Role; label: Text }> = [
   { role: "opposition", label: T.roleOpposition },
 ];
 const NEW_PARTY_NAMES: Text[] = [T.partyNewA, T.partyNewB, T.partyNewC];
-/** A slider step is a tenth of a percentage point. */
-const SHARE_STEP = 0.1;
+/** A slider step is a hundredth of a percentage point: real shares have two decimals, and a coarser step would move the thumb on first touch. */
+const SHARE_STEP = 0.01;
 
 /** dd.mm.yyyy in Romanian; the ISO form, which cannot be misread, in English. */
 function formatDate(iso: string, locale: Locale): string {
@@ -63,6 +63,9 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
   const [state, setState] = useState<SimState>(() => initialState(data));
   // While a slider is dragged the rows keep their order: moving the row under the pointer ends the drag.
   const [frozen, setFrozen] = useState<string[] | null>(null);
+  // Takes the drag's release listeners off the window: at the end of a drag, on a new drag, on unmount.
+  const dropRelease = useRef<(() => void) | null>(null);
+  useEffect(() => () => dropRelease.current?.(), []);
   const sim = useMemo(() => simulate(state, data), [state, data]);
   const number = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 2 });
 
@@ -91,12 +94,27 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
 
   const elections = data.elections.some((e) => e.id === data.election.id) ? data.elections : [data.election, ...data.elections];
   const { outcome } = sim;
+  const headline = fill(t(T.headline), { n: outcome.coalition, needed: outcome.needed });
+  const statusLine = !sim.hasCoalition
+    ? t(sim.hasSupport ? T.onlySupporters : T.nothingPicked)
+    : outcome.outcome === "majority"
+      ? t(T.statusMajority)
+      : outcome.outcome === "minority-supported"
+        ? fill(t(T.simMinoritySupported), { n: outcome.coalition, w: outcome.withSupport, needed: outcome.needed })
+        : t(T.statusNoMajority);
 
   function freezeOrder() {
+    dropRelease.current?.();
     setFrozen(ranked.map((p) => p.id));
-    const release = () => setFrozen(null);
-    window.addEventListener("pointerup", release, { once: true });
-    window.addEventListener("pointercancel", release, { once: true });
+    const release = () => {
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+      dropRelease.current = null;
+      setFrozen(null);
+    };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    dropRelease.current = release;
   }
 
   function row(id: string) {
@@ -236,23 +254,11 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
         <Box as="div" title={t(T.coalitionTitle)} headingLevel={3}>
           <Hemicycle title={t(T.simHemicycleTitle)} total={sim.total} seats={[...inRole("coalition"), ...inRole("support")]} />
           <div role="status" className="jc-result">
-            <p className="jc-headline">{fill(t(T.headline), { n: outcome.coalition, needed: outcome.needed })}</p>
+            <p className="jc-headline">{headline}</p>
             <p className="jc-muted">
               {fill(t(T.breakdown), { d: sim.coalition.deputies, s: sim.coalition.senate, n: outcome.coalition })}
             </p>
-            <p className="jc-status">
-              {!sim.hasCoalition
-                ? t(T.nothingPicked)
-                : outcome.outcome === "majority"
-                  ? t(T.statusMajority)
-                  : outcome.outcome === "minority-supported"
-                    ? fill(t(T.simMinoritySupported), {
-                        n: outcome.coalition,
-                        w: outcome.withSupport,
-                        needed: outcome.needed,
-                      })
-                    : t(T.statusNoMajority)}
-            </p>
+            <p className="jc-status">{statusLine}</p>
           </div>
         </Box>
 
