@@ -266,6 +266,94 @@
   outline-offset: 2px;
 }
 
+/* Mode switch. The open tab shows a tick, so colour is never the only signal. */
+.jc-root .jc-tabs {
+  margin-bottom: 1rem;
+}
+
+.jc-root .jc-tab[aria-selected="true"] {
+  background: var(--jc-pick);
+  box-shadow: inset 0 0 0 2px var(--jc-ink), 3px 3px 0 var(--jc-ink);
+}
+
+.jc-root .jc-tab[aria-selected="true"]::before {
+  content: "\2713\00a0" / "";
+}
+
+/* Simulation: one card per list, with the share slider, small number inputs and the role radios. */
+.jc-root .jc-sim-row {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border: 2px dashed var(--jc-ink);
+  border-radius: var(--jc-radius);
+}
+
+.jc-root .jc-sim-name {
+  margin: 0 0 0.5rem;
+  font-weight: 800;
+}
+
+.jc-root .jc-sim-row .jc-range {
+  flex: 1 1 8rem;
+  width: auto;
+}
+
+.jc-root .jc-sim-fields {
+  align-items: flex-start;
+  margin: 0.5rem 0;
+}
+
+.jc-root .jc-num {
+  box-sizing: border-box;
+  width: 6rem;
+  max-width: 100%;
+}
+
+.jc-root .jc-roles {
+  min-width: 0;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.jc-root .jc-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-right: 1rem;
+}
+
+.jc-root .jc-radio-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--jc-brand);
+}
+
+.jc-root .jc-radio-input:focus-visible {
+  outline: 3px solid var(--jc-brand);
+  outline-offset: 2px;
+}
+
+.jc-root .jc-note {
+  margin: 0.5rem 0;
+}
+
+.jc-root .jc-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid var(--jc-ink);
+  border-radius: var(--jc-radius);
+  background: var(--jc-pick);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Text for screen readers only. */
 .jc-root .jc-sr-only {
   position: absolute;

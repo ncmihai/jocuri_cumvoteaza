@@ -1,0 +1,463 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import type { Locale } from "../../types";
+import { simulareFixture } from "./__fixtures__/simulare";
+import { CoalitieSimulare } from "./CoalitieSimulare";
+import { seatsFromShares } from "./logic";
+import type { CoalitionSimData } from "./types";
+
+function setup(
+  overrides: Partial<CoalitionSimData> = {},
+  locale: Locale = "ro",
+  onPickElection: (electionId: string) => void = () => {},
+) {
+  const data: CoalitionSimData = { ...simulareFixture, ...overrides };
+  const user = userEvent.setup();
+  const view = render(<CoalitieSimulare data={data} locale={locale} onPickElection={onPickElection} />);
+  return { user, data, ...view };
+}
+
+const slider = (name: string) => screen.getByRole("slider", { name: `Procent: ${name}` }) as HTMLInputElement;
+const deputies = (name: string) => screen.getByRole("spinbutton", { name: `${name}: deputați` }) as HTMLInputElement;
+const senators = (name: string) => screen.getByRole("spinbutton", { name: `${name}: senatori` }) as HTMLInputElement;
+const alliance = (name: string) => screen.getByRole("spinbutton", { name: `${name}: partide în alianță` }) as HTMLInputElement;
+const roleRadio = (name: string, role: string) =>
+  within(screen.getByRole("radiogroup", { name: `Rol: ${name}` })).getByRole("radio", { name: role });
+const badge = () => screen.queryByText("Aproximare");
+const moveShare = (name: string, value: number) =>
+  fireEvent.change(slider(name), { target: { value: String(value) } });
+const seatsOf = (name: string) => [Number(deputies(name).value), Number(senators(name).value)];
+
+/** D'Hondt seats for the fixture's pools (330 - 17 minorities, 136), with some shares or alliances changed. */
+function expectedSeats(shares: Record<string, number> = {}, alliances: Record<string, number> = {}) {
+  const rows = simulareFixture.lists.map((l) => ({
+    id: l.id,
+    share: shares[l.id] ?? l.share,
+    allianceMembers: alliances[l.id] ?? l.allianceMembers,
+  }));
+  return { deputies: seatsFromShares(rows, 313), senate: seatsFromShares(rows, 136) };
+}
+
+describe("CoalitieSimulare: the start", () => {
+  it("shows the real seats of every list and no approximation badge", () => {
+    setup();
+    expect(seatsOf("Unu")).toEqual([130, 57]);
+    expect(seatsOf("Doi")).toEqual([98, 42]);
+    expect(seatsOf("Trei")).toEqual([65, 28]);
+    expect(seatsOf("Patru")).toEqual([20, 9]);
+    expect(slider("Unu").value).toBe("40");
+    expect(badge()).toBeNull();
+    expect(screen.queryByText(/D'Hondt/)).toBeNull();
+  });
+
+  it("shows the minorities as a fixed block with their deputies and a role", () => {
+    setup();
+    expect(screen.getByText("Minoritățile naționale")).toBeTruthy();
+    expect(screen.getByText("17 mandate de deputat, nu se schimbă")).toBeTruthy();
+    expect(screen.getByRole("radiogroup", { name: "Rol: Minoritățile naționale" })).toBeTruthy();
+    expect(screen.queryByRole("slider", { name: /Minorit/ })).toBeNull();
+  });
+
+  it("lists the other lists as one entry that only has a share", () => {
+    setup();
+    expect(slider("Altele").value).toBe("4");
+    expect(screen.queryByRole("spinbutton", { name: /Altele/ })).toBeNull();
+    expect(screen.queryByRole("radiogroup", { name: /Altele/ })).toBeNull();
+  });
+
+  it("starts with nobody in the coalition and says so", () => {
+    setup();
+    expect(screen.getByText("Nu ai ales încă niciun partid.")).toBeTruthy();
+    expect(screen.getByText("Coaliția are 0 din 234 voturi necesare la învestire.")).toBeTruthy();
+  });
+
+  it("says how many seats the lists share, against what the chambers give them", () => {
+    setup();
+    expect(
+      screen.getByText("Mandate împărțite listelor: 313 din 313 la Camera Deputaților, 136 din 136 la Senat."),
+    ).toBeTruthy();
+  });
+
+  it("orders the lists by the current deputies seats, the list of the rest last", () => {
+    setup();
+    const labelled = () =>
+      screen.getAllByRole("slider").map((s) => (s as HTMLInputElement).labels?.[0]?.textContent);
+    expect(labelled()).toEqual(["Procent: Unu", "Procent: Doi", "Procent: Trei", "Procent: Patru", "Procent: Altele"]);
+    moveShare("Unu", 10);
+    moveShare("Patru", 36);
+    expect(labelled()).toEqual(["Procent: Patru", "Procent: Doi", "Procent: Trei", "Procent: Unu", "Procent: Altele"]);
+  });
+
+  it("holds the order still while a slider is dragged, so the row under the pointer does not jump away", () => {
+    setup();
+    const labelled = () =>
+      screen.getAllByRole("slider").map((s) => (s as HTMLInputElement).labels?.[0]?.textContent);
+    fireEvent.pointerDown(slider("Unu"));
+    moveShare("Unu", 10);
+    moveShare("Patru", 36);
+    expect(labelled()).toEqual(["Procent: Unu", "Procent: Doi", "Procent: Trei", "Procent: Patru", "Procent: Altele"]);
+    fireEvent.pointerUp(window);
+    expect(labelled()).toEqual(["Procent: Patru", "Procent: Doi", "Procent: Trei", "Procent: Unu", "Procent: Altele"]);
+  });
+
+  it("shows the source links", () => {
+    setup();
+    expect(screen.getByRole("link", { name: "Sursa fictivă" }).getAttribute("href")).toBe(
+      "https://example.org/sursa-alegeri",
+    );
+  });
+});
+
+describe("CoalitieSimulare: moving a share", () => {
+  it("shows the approximation badge with one line on the method and recalculates every list's seats", () => {
+    setup();
+    moveShare("Unu", 35);
+    expect(badge()).toBeTruthy();
+    expect(screen.getByText(/metoda D'Hondt/)).toBeTruthy();
+    const expected = expectedSeats({ l1: 35 });
+    expect(seatsOf("Unu")).toEqual([expected.deputies.l1, expected.senate.l1]);
+    expect(seatsOf("Doi")).toEqual([expected.deputies.l2, expected.senate.l2]);
+    expect(seatsOf("Trei")).toEqual([expected.deputies.l3, expected.senate.l3]);
+    expect(seatsOf("Patru")).toEqual([expected.deputies.l4, expected.senate.l4]);
+    expect(seatsOf("Unu")).not.toEqual([130, 57]);
+  });
+
+  it("keeps the whole pool given out after a move", () => {
+    setup();
+    moveShare("Doi", 25);
+    expect(
+      screen.getByText("Mandate împărțite listelor: 313 din 313 la Camera Deputaților, 136 din 136 la Senat."),
+    ).toBeTruthy();
+  });
+
+  it("caps at 100: with shares summing 100 a list cannot rise, its slider ends where it is", () => {
+    setup();
+    expect(slider("Unu").max).toBe("40");
+    fireEvent.change(slider("Unu"), { target: { value: "45" } });
+    expect(slider("Unu").value).toBe("40");
+    expect(badge()).toBeNull();
+    expect(seatsOf("Unu")).toEqual([130, 57]);
+  });
+
+  it("lets a list take only the share another list gave back", () => {
+    setup();
+    moveShare("Doi", 25);
+    expect(slider("Unu").max).toBe("45");
+    fireEvent.change(slider("Unu"), { target: { value: "90" } });
+    expect(Number(slider("Unu").value)).toBeLessThanOrEqual(45);
+    expect(slider("Doi").max).toBe("25");
+  });
+
+  it("writes the share next to its slider", () => {
+    setup();
+    expect(within(slider("Unu").closest("li")!).getByText("40%")).toBeTruthy();
+    moveShare("Doi", 27.5);
+    expect(within(slider("Doi").closest("li")!).getByText("27,5%")).toBeTruthy();
+  });
+
+  it("goes back to the real seats on 'Înapoi la rezultatul real' and hides the badge", async () => {
+    const { user } = setup();
+    moveShare("Unu", 35);
+    expect(badge()).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Înapoi la rezultatul real" }));
+    expect(badge()).toBeNull();
+    expect(seatsOf("Unu")).toEqual([130, 57]);
+    expect(seatsOf("Patru")).toEqual([20, 9]);
+    expect(slider("Unu").value).toBe("40");
+  });
+
+  it("keeps the roles the player gave when it goes back to the real result", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Unu", "Coaliție"));
+    moveShare("Doi", 25);
+    await user.click(screen.getByRole("button", { name: "Înapoi la rezultatul real" }));
+    expect((roleRadio("Unu", "Coaliție") as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByText("Coaliția are 187 din 234 voturi necesare la învestire.")).toBeTruthy();
+  });
+});
+
+describe("CoalitieSimulare: alliances", () => {
+  it("starts from the alliance count of the data and shows the threshold it gives", () => {
+    setup();
+    expect(alliance("Patru").value).toBe("1");
+    expect(within(alliance("Patru").closest("li")!).getByText("Prag electoral: 5%")).toBeTruthy();
+  });
+
+  it("takes a 6% list to zero seats when it counts two parties (threshold 8), like a slider move", () => {
+    setup();
+    fireEvent.change(alliance("Patru"), { target: { value: "2" } });
+    expect(badge()).toBeTruthy();
+    expect(seatsOf("Patru")).toEqual([0, 0]);
+    expect(within(alliance("Patru").closest("li")!).getByText("Prag electoral: 8%")).toBeTruthy();
+    const expected = expectedSeats({}, { l4: 2 });
+    expect(seatsOf("Unu")).toEqual([expected.deputies.l1, expected.senate.l1]);
+    expect(seatsOf("Doi")).toEqual([expected.deputies.l2, expected.senate.l2]);
+  });
+
+  it("keeps the count between 1 and 6", () => {
+    setup();
+    expect(alliance("Unu").min).toBe("1");
+    expect(alliance("Unu").max).toBe("6");
+    fireEvent.change(alliance("Unu"), { target: { value: "9" } });
+    expect(alliance("Unu").value).toBe("6");
+  });
+});
+
+describe("CoalitieSimulare: typed seats", () => {
+  it("replace the seats of that list and count in the outcome", async () => {
+    const { user } = setup();
+    fireEvent.change(deputies("Unu"), { target: { value: "100" } });
+    expect(deputies("Unu").value).toBe("100");
+    expect(badge()).toBeNull();
+    await user.click(roleRadio("Unu", "Coaliție"));
+    expect(screen.getByText("Coaliția are 157 din 234 voturi necesare la învestire.")).toBeTruthy();
+    expect(screen.getByText("Deputați + senatori: 100 + 57 = 157")).toBeTruthy();
+    expect(
+      screen.getByText("Mandate împărțite listelor: 283 din 313 la Camera Deputaților, 136 din 136 la Senat."),
+    ).toBeTruthy();
+  });
+
+  it("stay when a share moves, and only that chamber of that list is theirs", () => {
+    setup();
+    fireEvent.change(senators("Unu"), { target: { value: "30" } });
+    moveShare("Doi", 25);
+    expect(senators("Unu").value).toBe("30");
+    const expected = expectedSeats({ l2: 25 });
+    expect(deputies("Unu").value).toBe(String(expected.deputies.l1));
+    expect(deputies("Doi").value).toBe(String(expected.deputies.l2));
+  });
+
+  it("stop at what the other lists leave of the chamber", () => {
+    setup();
+    fireEvent.change(deputies("Unu"), { target: { value: "999" } });
+    expect(deputies("Unu").value).toBe("130");
+    expect(deputies("Unu").max).toBe("130");
+    fireEvent.change(deputies("Unu"), { target: { value: "-5" } });
+    expect(deputies("Unu").value).toBe("0");
+  });
+});
+
+describe("CoalitieSimulare: roles and the outcome", () => {
+  it("shows the minority-supported line when the coalition is short and the support parties make up the rest", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Unu", "Coaliție"));
+    await user.click(roleRadio("Doi", "Sprijin"));
+    // 187 < 234 <= 187 + 140
+    expect(
+      screen.getByText("Guvern minoritar: coaliția are 187, cu partidele de sprijin 327, din 234 voturi necesare."),
+    ).toBeTruthy();
+    expect(screen.getByText("Coaliția are 187 din 234 voturi necesare la învestire.")).toBeTruthy();
+    expect(screen.queryByText("Are majoritate la învestire.")).toBeNull();
+    expect(screen.queryByText("Nu are majoritate la învestire.")).toBeNull();
+  });
+
+  it("shows a majority, with the deputies and the senators of the coalition", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Unu", "Coaliție"));
+    await user.click(roleRadio("Trei", "Coaliție"));
+    expect(screen.getByText("Coaliția are 280 din 234 voturi necesare la învestire.")).toBeTruthy();
+    expect(screen.getByText("Deputați + senatori: 195 + 85 = 280")).toBeTruthy();
+    expect(screen.getByText("Are majoritate la învestire.")).toBeTruthy();
+  });
+
+  it("says plainly that a short coalition has no majority", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Trei", "Coaliție"));
+    await user.click(roleRadio("Patru", "Coaliție"));
+    expect(screen.getByText("Coaliția are 122 din 234 voturi necesare la învestire.")).toBeTruthy();
+    expect(screen.getByText("Nu are majoritate la învestire.")).toBeTruthy();
+  });
+
+  it("does not count support parties when there is no coalition at all", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Unu", "Sprijin"));
+    await user.click(roleRadio("Doi", "Sprijin"));
+    expect(screen.getByText("Coaliția are 0 din 234 voturi necesare la învestire.")).toBeTruthy();
+    expect(screen.getByText("Nu ai ales încă niciun partid.")).toBeTruthy();
+    expect(screen.queryByText(/Guvern minoritar/)).toBeNull();
+  });
+
+  it("fails for a coalition whose list falls under the threshold, with no division by zero", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Patru", "Coaliție"));
+    fireEvent.change(alliance("Patru"), { target: { value: "2" } });
+    expect(screen.getByText("Coaliția are 0 din 234 voturi necesare la învestire.")).toBeTruthy();
+    expect(screen.getByText("Nu are majoritate la învestire.")).toBeTruthy();
+    expect(screen.getByText("Deputați + senatori: 0 + 0 = 0")).toBeTruthy();
+  });
+
+  it("lets the minorities take a role and counts their 17 deputies", async () => {
+    const { user } = setup();
+    await user.click(roleRadio("Minoritățile naționale", "Coaliție"));
+    expect(screen.getByText("Coaliția are 17 din 234 voturi necesare la învestire.")).toBeTruthy();
+    expect(screen.getByText("Deputați + senatori: 17 + 0 = 17")).toBeTruthy();
+  });
+
+  it("has roles as radio groups with the three roles, opposition by default", () => {
+    setup();
+    const group = screen.getByRole("radiogroup", { name: "Rol: Unu" });
+    const radios = within(group).getAllByRole("radio") as HTMLInputElement[];
+    expect(radios.map((r) => r.labels?.[0]?.textContent)).toEqual(["Coaliție", "Sprijin", "Opoziție"]);
+    expect(radios.map((r) => r.checked)).toEqual([false, false, true]);
+  });
+
+  it("draws the coalition and its support on the hemicycle and names them in the label", async () => {
+    const { user, container } = setup();
+    await user.click(roleRadio("Unu", "Coaliție"));
+    await user.click(roleRadio("Doi", "Sprijin"));
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe(
+      "Ședința comună, coaliția și sprijinul: Unu 187, Doi 140",
+    );
+    expect(container.querySelectorAll("circle")).toHaveLength(466);
+    expect(container.querySelectorAll("circle.jc-seat-empty")).toHaveLength(466 - 327);
+  });
+
+  it("draws a list without a colour in the neutral grey, its name and seats still shown", async () => {
+    const { user, container } = setup();
+    await user.click(roleRadio("Trei", "Coaliție"));
+    expect(container.querySelector("circle")?.getAttribute("fill")).toBe("#8e8ca8");
+    expect(seatsOf("Trei")).toEqual([65, 28]);
+  });
+});
+
+describe("CoalitieSimulare: new parties", () => {
+  it("adds Partid nou A, B, C and the button is disabled after the third", async () => {
+    const { user } = setup();
+    const add = screen.getByRole("button", { name: "Adaugă partid nou" }) as HTMLButtonElement;
+    expect(add.disabled).toBe(false);
+    await user.click(add);
+    await user.click(add);
+    expect(add.disabled).toBe(false);
+    await user.click(add);
+    expect(add.disabled).toBe(true);
+    await user.click(add);
+    for (const name of ["Partid nou A", "Partid nou B", "Partid nou C"]) {
+      expect(slider(name).value, name).toBe("0");
+    }
+    expect(screen.queryByRole("slider", { name: "Procent: Partid nou D" })).toBeNull();
+    expect(screen.getAllByRole("slider")).toHaveLength(5 + 3);
+  });
+
+  it("starts a new party at zero votes with no room until another list gives some back", async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Adaugă partid nou" }));
+    expect(slider("Partid nou A").max).toBe("0");
+    moveShare("Unu", 30);
+    expect(slider("Partid nou A").max).toBe("10");
+    expect(badge()).toBeTruthy();
+    moveShare("Partid nou A", 10);
+    const rows = [
+      ...simulareFixture.lists.map((l) => ({ id: l.id, share: l.id === "l1" ? 30 : l.share, allianceMembers: 1 })),
+      { id: "new-a", share: 10, allianceMembers: 1 },
+    ];
+    const expected = seatsFromShares(rows, 313);
+    expect(expected["new-a"]).toBeGreaterThan(0);
+    expect(Number(deputies("Partid nou A").value)).toBe(expected["new-a"]);
+    expect(Number(deputies("Unu").value)).toBe(expected.l1);
+  });
+
+  it("is taken away on 'Înapoi la rezultatul real'", async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Adaugă partid nou" }));
+    await user.click(screen.getByRole("button", { name: "Înapoi la rezultatul real" }));
+    expect(screen.queryByRole("slider", { name: "Procent: Partid nou A" })).toBeNull();
+    expect((screen.getByRole("button", { name: "Adaugă partid nou" }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it("calls a new party by its English name in English", async () => {
+    const { user } = setup({}, "en");
+    await user.click(screen.getByRole("button", { name: "Add a new party" }));
+    expect(screen.getByRole("slider", { name: "Share: New party A" })).toBeTruthy();
+  });
+});
+
+describe("CoalitieSimulare: the election", () => {
+  it("is a select over the elections, the current one chosen", () => {
+    setup();
+    const select = screen.getByLabelText("Alegerile") as HTMLSelectElement;
+    expect(select.value).toBe("el-2");
+    expect(within(select).getAllByRole("option").map((o) => o.textContent)).toEqual([
+      "01.12.2024 · Legislatura fictivă",
+      "06.12.2020 · Legislatura fictivă anterioară",
+    ]);
+  });
+
+  it("calls onPickElection with the id of the chosen election", async () => {
+    const onPickElection = vi.fn();
+    const { user } = setup({}, "ro", onPickElection);
+    await user.selectOptions(screen.getByLabelText("Alegerile"), "el-1");
+    expect(onPickElection).toHaveBeenCalledTimes(1);
+    expect(onPickElection).toHaveBeenCalledWith("el-1");
+  });
+
+  it("starts again from the real result of another election", () => {
+    const { rerender, data } = setup();
+    moveShare("Unu", 35);
+    expect(badge()).toBeTruthy();
+    rerender(
+      <CoalitieSimulare
+        data={{ ...data, election: { id: "el-1", heldOn: "2020-12-06", legislatureLabel: "Legislatura fictivă anterioară" } }}
+        locale="ro"
+        onPickElection={() => {}}
+      />,
+    );
+    expect(badge()).toBeNull();
+    expect(slider("Unu").value).toBe("40");
+  });
+
+  it("still lists the current election when `elections` leaves it out", () => {
+    setup({ elections: [] });
+    const select = screen.getByLabelText("Alegerile") as HTMLSelectElement;
+    expect(select.value).toBe("el-2");
+    expect(within(select).getAllByRole("option")).toHaveLength(1);
+  });
+});
+
+describe("CoalitieSimulare: English and the keyboard", () => {
+  it("shows English copy for the English locale", async () => {
+    const { user } = setup({}, "en");
+    fireEvent.change(screen.getByRole("slider", { name: "Share: Unu" }), { target: { value: "35" } });
+    expect(screen.getByText("Approximation")).toBeTruthy();
+    await user.click(
+      within(screen.getByRole("radiogroup", { name: "Role: Unu" })).getByRole("radio", { name: "Coalition" }),
+    );
+    expect(screen.getByText(/of the 234 votes needed at the investiture/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Back to the real result" })).toBeTruthy();
+  });
+
+  it("reaches every slider, input, radio, select and button with Tab, each with a name", async () => {
+    const { user, container } = setup();
+    const controls = [...container.querySelectorAll<HTMLElement>("button, select, input, a[href]")];
+    // 1 select, 5 sliders, 4 x (alliance + 2 seat inputs), 5 x 3 radios, 2 buttons, 1 link
+    expect(controls.length).toBeGreaterThanOrEqual(1 + 5 + 12 + 15 + 2 + 1);
+    expect(controls.every((c) => c.tabIndex >= 0)).toBe(true);
+    for (const control of container.querySelectorAll<HTMLInputElement>("input")) {
+      expect(control.labels?.length, control.outerHTML.slice(0, 80)).toBeGreaterThan(0);
+    }
+    const reached = new Set<Element>();
+    for (let i = 0; i < controls.length + 2; i += 1) {
+      await user.tab();
+      if (document.activeElement) reached.add(document.activeElement);
+    }
+    // Radios of one group share a tab stop: the others are reached with the arrow keys.
+    const radios = controls.filter((c) => (c as HTMLInputElement).type === "radio");
+    for (const control of controls.filter((c) => !radios.includes(c))) {
+      expect(reached.has(control), control.outerHTML.slice(0, 60)).toBe(true);
+    }
+  });
+
+  it("changes a role with the arrow keys on a radio group", async () => {
+    const { user } = setup();
+    roleRadio("Unu", "Opoziție").focus();
+    await user.keyboard("{ArrowUp}");
+    expect((roleRadio("Unu", "Sprijin") as HTMLInputElement).checked).toBe(true);
+  });
+
+  it("is one region with the game's title, and the inner boxes are not landmarks", () => {
+    const { container } = setup();
+    expect(container.querySelector(".jc-root")).toBeTruthy();
+    expect(screen.getAllByRole("region")).toHaveLength(1);
+    expect(screen.getByRole("region", { name: "Coaliția: simulare" })).toBeTruthy();
+  });
+});

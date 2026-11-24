@@ -109,6 +109,60 @@ export const T = {
     en: "Investiture on {date}: {for} votes for, {against} against.",
   },
   sourcesTitle: { ro: "Surse", en: "Sources" },
+
+  // Mode Simulare: the election, the lists, the roles
+  simulareTitle: { ro: "Coaliția: simulare", en: "The coalition: simulation" },
+  simulareIntro: {
+    ro: "Pornești de la un rezultat real. Mută procentele ca să vezi cum s-ar fi schimbat mandatele, apoi dă fiecărei liste un rol.",
+    en: "You start from a real result. Move the shares to see how the seats would change, then give each list a role.",
+  },
+  electionLabel: { ro: "Alegerile", en: "Election" },
+  simListsTitle: { ro: "Listele și procentele", en: "Lists and shares" },
+  simShare: { ro: "Procent: {name}", en: "Share: {name}" },
+  simAlliance: { ro: "{name}: partide în alianță", en: "{name}: parties in the alliance" },
+  simThreshold: { ro: "Prag electoral: {n}%", en: "Electoral threshold: {n}%" },
+  simSeatsDeputies: { ro: "{name}: deputați", en: "{name}: deputies" },
+  simSeatsSenate: { ro: "{name}: senatori", en: "{name}: senators" },
+  simRole: { ro: "Rol: {name}", en: "Role: {name}" },
+  simRolesHelp: {
+    ro: "Coaliție: partidele care formează guvernul. Sprijin: votează învestirea, fără să intre în guvern. Opoziție: restul.",
+    en: "Coalition: the parties that form the government. Support: they vote for the investiture without joining the government. Opposition: the rest.",
+  },
+  roleCoalition: { ro: "Coaliție", en: "Coalition" },
+  roleSupport: { ro: "Sprijin", en: "Support" },
+  roleOpposition: { ro: "Opoziție", en: "Opposition" },
+  simMinorities: { ro: "Minoritățile naționale", en: "National minorities" },
+  simMinoritiesSeats: {
+    ro: "{n} mandate de deputat, nu se schimbă",
+    en: "{n} deputy seats, these do not change",
+  },
+  simAddParty: { ro: "Adaugă partid nou", en: "Add a new party" },
+  partyNewA: { ro: "Partid nou A", en: "New party A" },
+  partyNewB: { ro: "Partid nou B", en: "New party B" },
+  partyNewC: { ro: "Partid nou C", en: "New party C" },
+  simBack: { ro: "Înapoi la rezultatul real", en: "Back to the real result" },
+  simApprox: { ro: "Aproximare", en: "Approximation" },
+  simApproxNote: {
+    ro: "Mandatele sunt recalculate din procente cu metoda D'Hondt, separat pentru fiecare cameră, iar pragul electoral depinde de numărul de partide din alianță. Rezultatul oficial urmează regulile legii electorale și poate diferi.",
+    en: "Seats are recalculated from the shares with the D'Hondt method, separately for each chamber, and the electoral threshold depends on the number of parties in the alliance. The official result follows the rules of the electoral law and can differ.",
+  },
+  simSeatsGiven: {
+    ro: "Mandate împărțite listelor: {d} din {dp} la Camera Deputaților, {s} din {sp} la Senat.",
+    en: "Seats given to the lists: {d} of {dp} in the Chamber of Deputies, {s} of {sp} in the Senate.",
+  },
+  simHemicycleTitle: {
+    ro: "Ședința comună, coaliția și sprijinul",
+    en: "Joint sitting, the coalition and its support",
+  },
+  simMinoritySupported: {
+    ro: "Guvern minoritar: coaliția are {n}, cu partidele de sprijin {w}, din {needed} voturi necesare.",
+    en: "Minority government: the coalition has {n}, with the support parties {w}, of the {needed} votes needed.",
+  },
+
+  // The mode switch
+  tabsLabel: { ro: "Modul de joc", en: "Game mode" },
+  tabIstoric: { ro: "Istoric", en: "History" },
+  tabSimulare: { ro: "Simulare", en: "Simulation" },
 } satisfies Record<string, Text>;
 
 /** Fills `{name}` placeholders in a string; an unknown placeholder stays as written. */

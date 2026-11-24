@@ -10,3 +10,7 @@ export type {
 } from "./games/coalitie/types";
 export { CoalitieIstoric } from "./games/coalitie/CoalitieIstoric";
 export type { CoalitieIstoricProps } from "./games/coalitie/CoalitieIstoric";
+export { CoalitieSimulare } from "./games/coalitie/CoalitieSimulare";
+export type { CoalitieSimulareProps } from "./games/coalitie/CoalitieSimulare";
+export { Coalitie } from "./games/coalitie/Coalitie";
+export type { CoalitieMode, CoalitieProps } from "./games/coalitie/Coalitie";
