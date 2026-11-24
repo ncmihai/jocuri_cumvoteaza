@@ -7,10 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-24
+
 ### Added
 
 - Package scaffold: ESM build with tsup, Vitest, TypeScript.
 - Game registry (`GAMES`) and shared types (`Locale`, `Text`, `GameMeta`, `GameStyle`).
+- Cardboard kit (`src/kit`, `styles.css`): the shared `Box` and `Hemicycle` components for the games' pages.
+- Hemicycle: the parliament's seats drawn as a semicircle, shared by the coalition games.
+- Coaliția, mode Istoric: a past legislature on the day chosen, with its parties, groups, cabinet and prime-minister pick.
+- Coaliția, mode Simulare: a seat simulation with a slider and typed seats, built from the parties' supporters and the rest of the lists.
+- JPG export of a simulation (`export-image`), so a result can be shared as an image.
 - Data contract for the coalition game (`CoalitionHistoryData`, `CoalitionSimData` and related types).
 - Local playground (`npm run playground`, a dev tool that is not part of the package): runs the games on the sample files, with an RO/EN switch.
 - Real sample data in `data/` (two history legislatures and one election) with their origin and terms in `data/SOURCES.md`.
