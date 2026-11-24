@@ -6,14 +6,18 @@ import { istoricFixture } from "./__fixtures__/istoric";
 import { CoalitieIstoric } from "./CoalitieIstoric";
 import type { CoalitionHistoryData } from "./types";
 
+/** The day the page says it is; the component never reads the clock itself. */
+const TODAY = "2026-11-23";
+
 function setup(
   overrides: Partial<CoalitionHistoryData> = {},
   locale: Locale = "ro",
   onPick: (legislatureId: string, date: string) => void = () => {},
+  today: string = TODAY,
 ) {
   const data: CoalitionHistoryData = { ...istoricFixture, ...overrides };
   const user = userEvent.setup();
-  const view = render(<CoalitieIstoric data={data} locale={locale} onPick={onPick} />);
+  const view = render(<CoalitieIstoric data={data} locale={locale} today={today} onPick={onPick} />);
   return { user, data, ...view };
 }
 
@@ -227,12 +231,51 @@ describe("CoalitieIstoric: the picker", () => {
     expect(date.value).toBe("2022-06-15");
   });
 
-  it("ends the range today when the legislature has no end yet", () => {
+  it("ends the range on the `today` prop when the legislature has no end yet, whatever the clock says", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date(2026, 10, 23, 12, 0, 0));
+    vi.setSystemTime(new Date(2001, 0, 1, 12, 0, 0));
     const open = { ...istoricFixture.legislature, endsOn: null };
-    setup({ legislature: open, legislatures: [open] });
+    setup({ legislature: open, legislatures: [open] }, "ro", () => {}, "2026-11-23");
     expect((screen.getByLabelText("Data") as HTMLInputElement).max).toBe("2026-11-23");
+  });
+
+  it("clamps a legislature change to `today` when the new legislature has no end yet", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2001, 0, 1, 12, 0, 0));
+    const onPick = vi.fn();
+    const open = { id: "leg-open", label: "Legislatura în curs", startsOn: "2024-01-10", endsOn: null };
+    // A date later than `today` comes from a stale page: the new legislature clamps it to `today`.
+    setup({ date: "2030-01-01", legislatures: [...istoricFixture.legislatures, open] }, "ro", onPick);
+    fireEvent.change(screen.getByLabelText("Legislatura"), { target: { value: "leg-open" } });
+    expect(onPick).toHaveBeenCalledWith("leg-open", "2026-11-23");
+  });
+
+  it("puts the date input back to the shown day on blur when the typed day was not applied", () => {
+    const onPick = vi.fn();
+    setup({}, "ro", onPick);
+    const date = screen.getByLabelText("Data") as HTMLInputElement;
+    fireEvent.change(date, { target: { value: "2025-01-01" } });
+    expect(date.value).toBe("2025-01-01");
+    fireEvent.blur(date);
+    expect(date.value).toBe("2022-06-15");
+    fireEvent.change(date, { target: { value: "2019-12-31" } });
+    fireEvent.blur(date);
+    expect(date.value).toBe("2022-06-15");
+    fireEvent.change(date, { target: { value: "" } });
+    expect(date.value).toBe("");
+    fireEvent.blur(date);
+    expect(date.value).toBe("2022-06-15");
+    expect(onPick).not.toHaveBeenCalled();
+  });
+
+  it("keeps a typed day on blur when it was applied", () => {
+    const onPick = vi.fn();
+    setup({}, "ro", onPick);
+    const date = screen.getByLabelText("Data") as HTMLInputElement;
+    fireEvent.change(date, { target: { value: "2022-09-01" } });
+    fireEvent.blur(date);
+    expect(onPick).toHaveBeenCalledWith("leg-id", "2022-09-01");
+    expect(date.value).toBe("2022-09-01");
   });
 
   it("calls onPick with the legislature id and the new date", () => {
@@ -315,12 +358,12 @@ describe("CoalitieIstoric: what happened", () => {
     }
   });
 
-  it("treats a government without an end date as in office until today", async () => {
+  it("treats a government without an end date as in office until the `today` prop", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(new Date(2026, 10, 23, 12, 0, 0));
+    vi.setSystemTime(new Date(2001, 0, 1, 12, 0, 0));
     const [government] = istoricFixture.governments;
     const open = { ...government!, endsOn: null };
-    const { user } = setup({ governments: [open], date: "2024-01-01" });
+    const { user } = setup({ governments: [open], date: "2024-01-01" }, "ro", () => {}, "2026-11-23");
     await user.click(reveal());
     expect(screen.getByText("Guvernul Fictiv")).toBeTruthy();
     expect(screen.getByText("Perioada: din 01.03.2021, încă în funcție")).toBeTruthy();
@@ -345,11 +388,29 @@ describe("CoalitieIstoric: what happened", () => {
     expect(screen.getAllByText(/^Învestitura din/)).toHaveLength(1);
   });
 
+  it("names the parties it knows and counts the ids it cannot find, in Romanian", async () => {
+    const [government] = istoricFixture.governments;
+    const unknown = { ...government!, governingPartyIds: ["p1", "ghost-1", "p3", "ghost-2"], supportPartyIds: ["ghost-1"] };
+    const { user } = setup({ governments: [unknown] });
+    await user.click(reveal());
+    expect(screen.getByText("Partide la guvernare: Unu, Trei și încă 2")).toBeTruthy();
+    expect(screen.getByText("Sprijin în Parlament: și încă 1")).toBeTruthy();
+  });
+
+  it("counts the unknown ids in English and counts an id once", async () => {
+    const [government] = istoricFixture.governments;
+    const unknown = { ...government!, governingPartyIds: ["p1", "ghost", "ghost"], supportPartyIds: ["p5"] };
+    const { user } = setup({ governments: [unknown] }, "en");
+    await user.click(screen.getByRole("button", { name: "Show what happened" }));
+    expect(screen.getByText("Governing parties: Unu and 1 more")).toBeTruthy();
+    expect(screen.getByText("Parliamentary support: Cinci")).toBeTruthy();
+  });
+
   it("forgets that it was opened when the date changes", async () => {
     const { user, rerender, data } = setup();
     await user.click(reveal());
     expect(screen.getByText("Guvernul Fictiv")).toBeTruthy();
-    rerender(<CoalitieIstoric data={{ ...data, date: "2022-07-01" }} locale="ro" onPick={() => {}} />);
+    rerender(<CoalitieIstoric data={{ ...data, date: "2022-07-01" }} locale="ro" today={TODAY} onPick={() => {}} />);
     expect(screen.queryByText("Guvernul Fictiv")).toBeNull();
     expect(reveal().getAttribute("aria-expanded")).toBe("false");
   });

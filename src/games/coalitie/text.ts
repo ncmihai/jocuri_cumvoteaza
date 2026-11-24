@@ -102,6 +102,7 @@ export const T = {
   },
   govParties: { ro: "Partide la guvernare: {list}", en: "Governing parties: {list}" },
   govSupport: { ro: "Sprijin în Parlament: {list}", en: "Parliamentary support: {list}" },
+  moreParties: { ro: "și încă {n}", en: "and {n} more" },
   govTechnocratic: { ro: "Guvern tehnocrat.", en: "A technocratic government." },
   govInvestiture: {
     ro: "Învestitura din {date}: {for} voturi pentru, {against} împotrivă.",

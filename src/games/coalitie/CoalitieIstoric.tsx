@@ -12,6 +12,8 @@ import type { CoalitionHistoryData, Legislature, SeatParty } from "./types";
 export interface CoalitieIstoricProps {
   data: CoalitionHistoryData;
   locale: Locale;
+  /** Today as an ISO date (yyyy-mm-dd), given by the page so server and browser agree. */
+  today: string;
   /** The player chose another legislature or day. The site navigates; the playground swaps fixtures. */
   onPick: (legislatureId: string, date: string) => void;
 }
@@ -22,15 +24,6 @@ const TECHNOCRAT = "technocrat";
 /** Seats a party holds in the joint sitting. */
 function jointSeats(party: SeatParty): number {
   return party.deputies + party.senators;
-}
-
-function pad(n: number): string {
-  return String(n).padStart(2, "0");
-}
-
-function todayIso(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
 function isIsoDate(value: string): boolean {
@@ -69,7 +62,7 @@ export function CoalitieIstoric(props: CoalitieIstoricProps) {
   return <IstoricGame key={props.data.legislature.id} {...props} />;
 }
 
-function IstoricGame({ data, locale, onPick }: CoalitieIstoricProps) {
+function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
   const t = (text: Text) => text[locale];
   const uid = useId();
   const [picked, setPicked] = useState<string[]>([]);
@@ -84,7 +77,6 @@ function IstoricGame({ data, locale, onPick }: CoalitieIstoricProps) {
     setDraft(data.date);
   }
 
-  const today = todayIso();
   const sorted = useMemo(() => sortParties(data.parties, jointSeats), [data.parties]);
   const total = data.seatsOccupied.deputies + data.seatsOccupied.senate;
   const hasSeatData = total > 0 && sorted.length > 0;
@@ -127,13 +119,17 @@ function IstoricGame({ data, locale, onPick }: CoalitieIstoricProps) {
   const governments = data.governments
     .filter((g) => g.startsOn <= data.date && data.date <= (g.endsOn ?? today))
     .sort((a, b) => (a.startsOn < b.startsOn ? -1 : a.startsOn > b.startsOn ? 1 : a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
-  const namesOf = (ids: string[]) =>
-    sortParties(
-      data.parties.filter((party) => ids.includes(party.id)),
+  // The names of the parties we know, in seat order, then a plain count of the ids we cannot find.
+  const namesOf = (ids: string[]) => {
+    const wanted = new Set(ids);
+    const known = sortParties(
+      data.parties.filter((party) => wanted.has(party.id)),
       jointSeats,
-    )
-      .map((party) => party.shortName)
-      .join(", ");
+    );
+    const missing = wanted.size - known.length;
+    const names = known.map((party) => party.shortName).join(", ");
+    return missing > 0 ? [names, fill(t(T.moreParties), { n: missing })].filter(Boolean).join(" ") : names;
+  };
 
   function toggleParty(id: string) {
     setPicked((current) => (current.includes(id) ? current.filter((x) => x !== id) : [...current, id]));
@@ -160,6 +156,11 @@ function IstoricGame({ data, locale, onPick }: CoalitieIstoricProps) {
     setDraft(value);
     // Only a whole day inside the legislature goes on: a half-typed year is not a choice.
     if (isIsoDate(value) && value >= min && value <= max) onPick(data.legislature.id, value);
+  }
+
+  // A day that was typed but not taken (out of range, half typed) must not stay on screen as if it were.
+  function leaveDate() {
+    if (!(isIsoDate(draft) && draft >= min && draft <= max)) setDraft(data.date);
   }
 
   const primeValue = validOwner(prime === "" ? undefined : prime);
@@ -199,6 +200,7 @@ function IstoricGame({ data, locale, onPick }: CoalitieIstoricProps) {
               max={max}
               value={draft}
               onChange={changeDate}
+              onBlur={leaveDate}
               aria-describedby={`${uid}-range`}
             />
           </div>
