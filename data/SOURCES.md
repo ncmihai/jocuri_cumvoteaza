@@ -6,7 +6,7 @@ Small samples; the full set is on cumvoteaza.ncmihai.dev. This folder is not a c
 
 ## Cum au fost făcute / How they were made
 
-**RO.** Cele trei fișiere sunt scoase pe 24 noiembrie 2026 (2026-11-24) din baza de date a site-ului cumvoteaza, doar prin citire, cu încărcătoarele pe care le folosesc și paginile site-ului. Conținutul nu este modificat: ce testează acest pachet este ce primește jocul de la pagină. Fiecare fișier are în câmpul `sources` sursele lui, cu legături.
+**RO.** Cele trei fișiere sunt scoase pe 24 noiembrie 2026 (2026-11-24) din baza de date a site-ului cumvoteaza, doar prin citire, cu încărcătoarele pe care le folosesc și paginile site-ului. Conținutul nu este modificat: ce testează acest depozit este ce primește jocul de la pagină. Fiecare fișier are în câmpul `sources` sursele lui, cu legături.
 
 **EN.** The three files were exported on 24 November 2026 (2026-11-24) from the cumvoteaza site's database, read-only, with the same loaders the site's pages use. The content is not changed: what this repository is tested on is what the game gets from the page. Each file lists its own sources, with links, in its `sources` field.
 

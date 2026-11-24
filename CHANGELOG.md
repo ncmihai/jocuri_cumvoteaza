@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cardboard kit (`src/kit`, `styles.css`): the shared `Box` and `Hemicycle` components for the games' pages.
 - Hemicycle: the parliament's seats drawn as a semicircle, shared by the coalition games.
 - Coaliția, mode Istoric: a past legislature on the day chosen, with its parties, groups, cabinet and prime-minister pick.
-- Coaliția, mode Simulare: a seat simulation with a slider and typed seats, built from the parties' supporters and the rest of the lists.
+- Coaliția, mode Simulare: start from a real election's shares and seats, move vote-share sliders or type seats (seats recomputed with a stated approximation: legal thresholds, national D'Hondt), and give each list a role (coalition, support, opposition) so minority governments are possible.
 - JPG export of a simulation (`export-image`), so a result can be shared as an image.
 - Data contract for the coalition game (`CoalitionHistoryData`, `CoalitionSimData` and related types).
 - Local playground (`npm run playground`, a dev tool that is not part of the package): runs the games on the sample files, with an RO/EN switch.
