@@ -72,13 +72,98 @@ describe("seats", () => {
     expect(listSeats(state, data).l4).toEqual({ deputies: 0, senate: 0 });
   });
 
-  it("let a typed value replace that list's seats in that chamber only", () => {
+  it("let a typed value replace that list's seats in that chamber and leave the rest to the others", () => {
     const moved = setShare(initialState(data), "l1", 35);
     const computed = listSeats(moved, data);
     const typed = setTypedSeats(moved, data, "l2", "senate", 7);
     const seats = listSeats(typed, data);
     expect(seats.l2).toEqual({ deputies: computed.l2!.deputies, senate: 7 });
-    expect(seats.l1).toEqual(computed.l1);
+    // the Chamber has no typed seat, so it is untouched
+    for (const id of ["l1", "l3", "l4"]) expect(seats[id]!.deputies, id).toBe(computed[id]!.deputies);
+    // the Senate: l2 keeps 7 and the other lists share the other 129
+    const others = seatsFromShares(
+      rows(typed).filter((r) => r.id !== "l2"),
+      129,
+    );
+    for (const id of ["l1", "l3", "l4"]) expect(seats[id]!.senate, id).toBe(others[id]);
+  });
+});
+
+describe("typed seats and a later recalculation", () => {
+  const sum = (seats: ReturnType<typeof listSeats>, chamber: "deputies" | "senate") =>
+    Object.values(seats).reduce((total, held) => total + held[chamber], 0);
+
+  it("keep their value when a share moves, and the others share only what is left (130 typed for l1)", () => {
+    const typed = setTypedSeats(initialState(data), data, "l1", "deputies", 130);
+    const state = setShare(typed, "l2", 25);
+    const seats = listSeats(state, data);
+    expect(seats.l1!.deputies).toBe(130);
+    expect(sum(seats, "deputies")).toBeLessThanOrEqual(313);
+    const rest = seatsFromShares(
+      rows(state).filter((r) => r.id !== "l1"),
+      313 - 130,
+    );
+    for (const id of ["l2", "l3", "l4", "other"]) expect(seats[id]!.deputies, id).toBe(rest[id]);
+    expect(simulate(state, data).given.deputies).toBe(313);
+  });
+
+  it("keep their value when an alliance count moves", () => {
+    const typed = setTypedSeats(initialState(data), data, "l1", "deputies", 130);
+    const state = setAlliance(typed, "l4", 2);
+    const seats = listSeats(state, data);
+    expect(seats.l1!.deputies).toBe(130);
+    expect(seats.l4).toEqual({ deputies: 0, senate: 0 });
+    expect(sum(seats, "deputies")).toBeLessThanOrEqual(313);
+  });
+
+  it("can be larger than the computed seats, and the pool still holds after the next move", () => {
+    let state = setShare(initialState(data), "l2", 25);
+    state = setTypedSeats(state, data, "l1", "deputies", 250);
+    expect(listSeats(state, data).l1!.deputies).toBe(250);
+    for (const [id, share] of [["l3", 10], ["l4", 0], ["l2", 5]] as const) {
+      state = setShare(state, id, share);
+      const seats = listSeats(state, data);
+      expect(seats.l1!.deputies).toBe(250);
+      expect(sum(seats, "deputies"), id).toBeLessThanOrEqual(313);
+    }
+  });
+
+  it("are served first, in a fixed order, when they alone ask for more than the pool", () => {
+    const base = setShare(initialState(data), "l3", 19);
+    const crafted = {
+      ...base,
+      lists: {
+        ...base.lists,
+        l2: { ...base.lists.l2!, seatsTyped: { deputies: 200 } },
+        l1: { ...base.lists.l1!, seatsTyped: { deputies: 300 } },
+      },
+    };
+    const seats = listSeats(crafted, data);
+    expect(seats.l1!.deputies).toBe(300);
+    expect(seats.l2!.deputies).toBe(13);
+    expect(seats.l3!.deputies).toBe(0);
+    expect(sum(seats, "deputies")).toBe(313);
+    // the same state with the keys in another order gives the same seats
+    const reversed = { ...crafted, lists: Object.fromEntries(Object.entries(crafted.lists).reverse()) };
+    expect(listSeats(reversed, data)).toEqual(seats);
+  });
+
+  it("pin one chamber and leave the other chamber to the shares", () => {
+    const state = setShare(setTypedSeats(initialState(data), data, "l1", "senate", 30), "l2", 25);
+    const seats = listSeats(state, data);
+    expect(seats.l1!.senate).toBe(30);
+    expect(sum(seats, "senate")).toBe(136);
+    expect(seats.l1!.deputies).toBe(seatsFromShares(rows(state), 313).l1);
+  });
+
+  it("stop at the pool less the other typed lists once the seats are computed, and at the other lists' seats before", () => {
+    const moved = setShare(initialState(data), "l2", 25);
+    expect(maxTypedSeats(moved, data, "l1", "deputies")).toBe(313);
+    const typed = setTypedSeats(moved, data, "l2", "deputies", 100);
+    expect(maxTypedSeats(typed, data, "l1", "deputies")).toBe(213);
+    expect(listSeats(setTypedSeats(typed, data, "l1", "deputies", 999), data).l1!.deputies).toBe(213);
+    // before any move the other lists keep their real seats
+    expect(maxTypedSeats(initialState(data), data, "l1", "deputies")).toBe(130);
   });
 });
 
@@ -196,6 +281,50 @@ describe("resetToReal", () => {
     expect(back.lists.l2!.seatsTyped).toBeUndefined();
     expect(back.minorityRole).toBe("support");
     expect(listSeats(back, data).l2).toEqual({ deputies: 98, senate: 42 });
+  });
+});
+
+describe("a data set with no list of the rest, or no list at all", () => {
+  const withoutOther = { ...data, lists: data.lists.filter((l) => l.id !== "other") };
+  const empty = { ...data, lists: [] };
+
+  it("starts, moves and goes back without the list of the rest", () => {
+    const state = initialState(withoutOther);
+    expect(Object.keys(state.lists).sort()).toEqual(["l1", "l2", "l3", "l4"]);
+    expect(listSeats(state, withoutOther).l1).toEqual({ deputies: 130, senate: 57 });
+    expect(remainingShare(state)).toBe(4);
+    expect(maxShare(state, "l1")).toBe(44);
+    const moved = setShare(state, "l1", 44);
+    expect(moved.approximated).toBe(true);
+    expect(simulate(moved, withoutOther).given).toEqual({ deputies: 313, senate: 136 });
+    expect(setRole(state, "other", "coalition")).toBe(state);
+    expect(setAlliance(state, "other", 3)).toBe(state);
+    expect(setTypedSeats(state, withoutOther, "other", "deputies", 3)).toBe(state);
+    expect(resetToReal(moved, withoutOther).approximated).toBe(false);
+  });
+
+  it("starts with no list: nothing to share, the outcome fails", () => {
+    const state = initialState(empty);
+    expect(state.lists).toEqual({});
+    expect(remainingShare(state)).toBe(100);
+    expect(maxShare(state, "l1")).toBe(0);
+    const sim = simulate(state, empty);
+    expect(sim.given).toEqual({ deputies: 0, senate: 0 });
+    expect(sim.hasCoalition).toBe(false);
+    expect(sim.outcome).toMatchObject({ coalition: 0, needed: 234, outcome: "fails" });
+    const moved = simulate(setAlliance(setShare(state, "l1", 10), "l1", 2), empty);
+    expect(moved.outcome.outcome).toBe("fails");
+  });
+
+  it("lets the minorities and a new party be used with no list at all", () => {
+    let state = setRole(initialState(empty), MINORITIES_ID, "coalition");
+    expect(simulate(state, empty).outcome).toMatchObject({ coalition: 17, outcome: "fails" });
+    state = addNewParty(state);
+    state = setShare(state, "new-a", 100);
+    state = setRole(state, "new-a", "coalition");
+    expect(listSeats(state, empty)["new-a"]).toEqual({ deputies: 313, senate: 136 });
+    expect(simulate(state, empty).outcome.outcome).toBe("majority");
+    expect(resetToReal(state, empty).lists).toEqual({});
   });
 });
 

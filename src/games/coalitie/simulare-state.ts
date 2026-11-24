@@ -116,36 +116,62 @@ export function chamberPools(data: CoalitionSimData): Seats {
   };
 }
 
-/** Seats of every list: the real ones, or D'Hondt over the current shares once the player moved something; typed seats win. */
+const CHAMBERS: Chamber[] = ["deputies", "senate"];
+
+/**
+ * Seats of every list. Until the player moves a share or an alliance count these are
+ * the real seats, with typed seats in place of a list's own. After that, per chamber:
+ * the lists with typed seats get them first (in id order, never past the pool), and
+ * D'Hondt over the current shares gives what is left to the other lists. So a typed
+ * value always stays, and the seats given in a chamber never pass its pool.
+ */
 export function listSeats(state: SimState, data: CoalitionSimData): Record<string, Seats> {
   const pools = chamberPools(data);
-  const rows = Object.entries(state.lists).map(([id, list]) => ({
-    id,
-    share: list.share,
-    allianceMembers: list.allianceMembers,
-  }));
-  const computed = state.approximated
-    ? { deputies: seatsFromShares(rows, pools.deputies), senate: seatsFromShares(rows, pools.senate) }
-    : null;
   const real = new Map(data.lists.map((list) => [list.id, list.realSeats]));
   const result: Record<string, Seats> = {};
-  for (const [id, list] of Object.entries(state.lists)) {
-    const base: Seats = computed
-      ? { deputies: computed.deputies[id] ?? 0, senate: computed.senate[id] ?? 0 }
-      : { deputies: real.get(id)?.deputies ?? 0, senate: real.get(id)?.senate ?? 0 };
-    result[id] = {
-      deputies: list.seatsTyped?.deputies ?? base.deputies,
-      senate: list.seatsTyped?.senate ?? base.senate,
-    };
+  for (const id of Object.keys(state.lists)) result[id] = { deputies: 0, senate: 0 };
+  for (const chamber of CHAMBERS) {
+    if (!state.approximated) {
+      for (const [id, list] of Object.entries(state.lists)) {
+        result[id]![chamber] = list.seatsTyped?.[chamber] ?? real.get(id)?.[chamber] ?? 0;
+      }
+      continue;
+    }
+    let left = pools[chamber];
+    const typed = Object.keys(state.lists)
+      .filter((id) => id !== OTHER_ID && state.lists[id]?.seatsTyped?.[chamber] !== undefined)
+      .sort(compareIds);
+    for (const id of typed) {
+      const held = Math.min(left, Math.max(0, state.lists[id]?.seatsTyped?.[chamber] ?? 0));
+      result[id]![chamber] = held;
+      left -= held;
+    }
+    const rest = Object.entries(state.lists)
+      .filter(([id]) => !typed.includes(id))
+      .map(([id, list]) => ({ id, share: list.share, allianceMembers: list.allianceMembers }));
+    const shared = seatsFromShares(rest, left);
+    for (const { id } of rest) result[id]![chamber] = shared[id] ?? 0;
   }
   return result;
 }
 
-/** The most seats a list can hold in a chamber: what the other lists leave of the pool. */
+function compareIds(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+/**
+ * The most seats a list can hold in a chamber. Before the seats are computed the other
+ * lists keep theirs, so it is what they leave of the pool; once computed, the other
+ * lists with typed seats come first and the rest shrink to make room.
+ */
 export function maxTypedSeats(state: SimState, data: CoalitionSimData, id: string, chamber: Chamber): number {
-  const seats = listSeats(state, data);
+  const held = state.approximated ? null : listSeats(state, data);
   let others = 0;
-  for (const [otherId, held] of Object.entries(seats)) if (otherId !== id) others += held[chamber];
+  for (const [otherId, list] of Object.entries(state.lists)) {
+    if (otherId === id) continue;
+    if (held) others += held[otherId]?.[chamber] ?? 0;
+    else if (otherId !== OTHER_ID) others += list.seatsTyped?.[chamber] ?? 0;
+  }
   return Math.max(0, chamberPools(data)[chamber] - others);
 }
 

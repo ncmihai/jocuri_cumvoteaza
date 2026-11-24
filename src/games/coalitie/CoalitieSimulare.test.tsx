@@ -228,6 +228,21 @@ describe("CoalitieSimulare: typed seats", () => {
     expect(deputies("Doi").value).toBe(String(expected.deputies.l2));
   });
 
+  it("keep their value when a share moves later, and the seats given never pass the chamber", async () => {
+    const { user } = setup();
+    fireEvent.change(deputies("Unu"), { target: { value: "120" } });
+    moveShare("Doi", 25);
+    expect(deputies("Unu").value).toBe("120");
+    expect(
+      screen.getByText("Mandate împărțite listelor: 313 din 313 la Camera Deputaților, 136 din 136 la Senat."),
+    ).toBeTruthy();
+    await user.click(roleRadio("Unu", "Coaliție"));
+    await user.click(roleRadio("Patru", "Coaliție"));
+    // no coalition can reach 234 from seats that do not exist: 466 seats in all, 17 held by the minorities
+    const text = screen.getByText(/^Coaliția are \d+ din 234/).textContent ?? "";
+    expect(Number(/\d+/.exec(text)![0])).toBeLessThanOrEqual(466 - 17);
+  });
+
   it("stop at what the other lists leave of the chamber", () => {
     setup();
     fireEvent.change(deputies("Unu"), { target: { value: "999" } });
@@ -235,6 +250,43 @@ describe("CoalitieSimulare: typed seats", () => {
     expect(deputies("Unu").max).toBe("130");
     fireEvent.change(deputies("Unu"), { target: { value: "-5" } });
     expect(deputies("Unu").value).toBe("0");
+  });
+});
+
+describe("CoalitieSimulare: data without the list of the rest", () => {
+  it("shows four lists and no entry of the rest when every list is at 1% or more", () => {
+    setup({ lists: simulareFixture.lists.filter((l) => l.id !== "other") });
+    expect(screen.getAllByRole("slider")).toHaveLength(4);
+    expect(screen.queryByRole("slider", { name: "Procent: Altele" })).toBeNull();
+    expect(seatsOf("Unu")).toEqual([130, 57]);
+    // 96% in use: a list can rise by the 4% nobody holds
+    expect(slider("Unu").max).toBe("44");
+    moveShare("Unu", 44);
+    expect(badge()).toBeTruthy();
+    expect(
+      screen.getByText("Mandate împărțite listelor: 313 din 313 la Camera Deputaților, 136 din 136 la Senat."),
+    ).toBeTruthy();
+  });
+
+  it("does not crash with no list at all, and the outcome fails", async () => {
+    const { user } = setup({ lists: [] });
+    expect(screen.queryAllByRole("slider")).toHaveLength(0);
+    expect(screen.getByText("Minoritățile naționale")).toBeTruthy();
+    expect(screen.getByText("Nu ai ales încă niciun partid.")).toBeTruthy();
+    expect(screen.getByText("Coaliția are 0 din 234 voturi necesare la învestire.")).toBeTruthy();
+    await user.click(roleRadio("Minoritățile naționale", "Coaliție"));
+    expect(screen.getByText("Coaliția are 17 din 234 voturi necesare la învestire.")).toBeTruthy();
+    expect(screen.getByText("Nu are majoritate la învestire.")).toBeTruthy();
+  });
+
+  it("lets a new party take every seat when there is no other list", async () => {
+    const { user } = setup({ lists: [] });
+    await user.click(screen.getByRole("button", { name: "Adaugă partid nou" }));
+    expect(slider("Partid nou A").max).toBe("100");
+    moveShare("Partid nou A", 100);
+    expect(seatsOf("Partid nou A")).toEqual([313, 136]);
+    await user.click(roleRadio("Partid nou A", "Coaliție"));
+    expect(screen.getByText("Are majoritate la învestire.")).toBeTruthy();
   });
 });
 

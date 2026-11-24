@@ -100,7 +100,8 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
   }
 
   function row(id: string) {
-    const list = state.lists[id]!;
+    const list = state.lists[id];
+    if (!list) return null;
     const name = names[id] ?? id;
     const shareId = `${uid}-share-${id}`;
     return (
@@ -196,7 +197,7 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
           <p className="jc-muted">{t(T.simRolesHelp)}</p>
           <ul className="jc-list">
             {shownOrder.map(row)}
-            {row(OTHER_ID)}
+            {state.lists[OTHER_ID] ? row(OTHER_ID) : null}
             <li className="jc-sim-row">
               <p className="jc-sim-name">{names[MINORITIES_ID]}</p>
               <p className="jc-muted">{fill(t(T.simMinoritiesSeats), { n: data.minoritySeats })}</p>
