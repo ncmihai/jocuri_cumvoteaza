@@ -21,7 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Data contract for the coalition game (`CoalitionHistoryData`, `CoalitionSimData` and related types).
 - Local playground (`npm run playground`, a dev tool that is not part of the package): runs the games on the sample files, with an RO/EN switch.
 - Real sample data in `data/` (two history legislatures and one election) with their origin and terms in `data/SOURCES.md`.
-- `README.md` (Romanian, then English), `CONTRIBUTING.md` and a README for the Coaliția game.
+- `README.md` (Romanian, then English, with the install line and a note that the components are client components), `CONTRIBUTING.md` and a README for the Coaliția game.
+- Coaliția, mode Istoric: the last day to pick is the earlier of the legislature's end and today; a government is in office up to, but not including, its end day; the reveal says "technocratic" only when no party governed, and otherwise only that the prime minister was not a party member.
 - Coaliția: the unaffiliated, the minorities and the rest of the lists are named in the page's language, whatever name the data carries; when the data has no list of ministries for a day, the cabinet step says so in one line and the prime-minister pick still works.
 - The copy test also checks the docs, the samples and the playground for the cedilla; `npm run typecheck` also checks the playground.
 - A shared test checks the `text.ts` of every game (and the registry's titles and blurbs) for words that grade; a test checks the sums of the sample files and opens the game on them in both languages.

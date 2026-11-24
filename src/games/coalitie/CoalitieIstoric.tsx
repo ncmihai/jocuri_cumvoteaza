@@ -12,7 +12,10 @@ import type { CoalitionHistoryData, Legislature, SeatParty } from "./types";
 export interface CoalitieIstoricProps {
   data: CoalitionHistoryData;
   locale: Locale;
-  /** Today as an ISO date (yyyy-mm-dd), given by the page so server and browser agree. */
+  /**
+   * Today as an ISO date (yyyy-mm-dd), given by the page so server and browser agree.
+   * It caps every legislature: no day after it can be picked, whatever the legislature's planned end.
+   */
   today: string;
   /** The player chose another legislature or day. The site navigates; the playground swaps fixtures. */
   onPick: (legislatureId: string, date: string) => void;
@@ -30,9 +33,14 @@ function isIsoDate(value: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
 
-/** Last day of a legislature; one still running ends today. */
+/**
+ * Last day the player may pick: the earlier of the legislature's end and today, the
+ * same rule as the site. A running legislature carries its planned end, which is in
+ * the future and has no data. One that has not started has only its first day.
+ */
 function lastDay(legislature: Legislature, today: string): string {
-  return legislature.endsOn ?? today;
+  const last = legislature.endsOn !== null && legislature.endsOn < today ? legislature.endsOn : today;
+  return last < legislature.startsOn ? legislature.startsOn : last;
 }
 
 function clampDate(date: string, legislature: Legislature, today: string): string {
@@ -119,8 +127,12 @@ function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
 
   const revealKey = `${data.legislature.id}|${data.date}`;
   const revealed = revealedFor === revealKey;
+  // A government holds office from its first day up to, but not including, its end day: on a handover day only the new one counts.
   const governments = data.governments
-    .filter((g) => g.startsOn <= data.date && data.date <= (g.endsOn ?? today))
+    .filter(
+      (g) =>
+        g.startsOn <= data.date && (g.endsOn === null || data.date < g.endsOn || g.startsOn === g.endsOn),
+    )
     .sort((a, b) => (a.startsOn < b.startsOn ? -1 : a.startsOn > b.startsOn ? 1 : a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
   // The names of the parties we know, in seat order, then a plain count of the ids we cannot find.
   const namesOf = (ids: string[]) => {
@@ -420,7 +432,11 @@ function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
                           <p className="jc-muted">{fill(t(T.govParties), { list: governing })}</p>
                         ) : null}
                         {support ? <p className="jc-muted">{fill(t(T.govSupport), { list: support })}</p> : null}
-                        {government.technocratic ? <p className="jc-muted">{t(T.govTechnocratic)}</p> : null}
+                        {government.technocratic ? (
+                          <p className="jc-muted">
+                            {t(government.governingPartyIds.length === 0 ? T.govTechnocratic : T.govPrimeMinisterNoParty)}
+                          </p>
+                        ) : null}
                         {government.investiture ? (
                           <p className="jc-muted">
                             {fill(t(T.govInvestiture), {

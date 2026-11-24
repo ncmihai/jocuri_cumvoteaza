@@ -25,6 +25,14 @@ npm run playground
 
 Alte comenzi: `npm test`, `npm run typecheck`, `npm run build` (scrie `dist/`).
 
+### Instalare
+
+```sh
+npm install github:ncmihai/jocuri_cumvoteaza#v0.1.0
+```
+
+Scriptul `prepare` construiește `dist/` la instalare, deci nu instala cu `--ignore-scripts`. Componentele folosesc starea React: afișează-le dintr-o componentă client (`"use client"`). `GAMES` și tipurile se pot importa oriunde.
+
 ### Cum îl folosește site-ul
 
 Site-ul cumvoteaza fixează o versiune a pachetului și îi dă datele din propriile încărcătoare (aceleași fișiere ca mostrele, în format `CoalitionHistoryData` și `CoalitionSimData`). Pachetul nu cere nimic de la rețea sau din baza de date.
@@ -79,6 +87,14 @@ npm run playground
 `npm run playground` starts a Vite server (usually at `http://localhost:5173`) that runs the games on the samples in `data/`, with an RO/EN switch. The samples are few: two legislatures (2020–2024 and 2024–2028, one day each) and the 2024 election. The playground is for development only: it is not part of the package.
 
 Other commands: `npm test`, `npm run typecheck`, `npm run build` (writes `dist/`).
+
+### Install
+
+```sh
+npm install github:ncmihai/jocuri_cumvoteaza#v0.1.0
+```
+
+The `prepare` script builds `dist/` on install, so do not install with `--ignore-scripts`. The components use React state: render them from a client component (`"use client"`). `GAMES` and the types can be imported anywhere.
 
 ### How the site uses it
 

@@ -25,6 +25,10 @@ export interface RealGovernment {
   primeMinister: string;
   governingPartyIds: string[];
   supportPartyIds: string[];
+  /**
+   * The prime minister had no party card. It does not mean no party governed: the game says "technocratic"
+   * only when `governingPartyIds` is also empty, and otherwise only that the prime minister was no party member.
+   */
   technocratic: boolean;
   investiture?: { date: string; for: number; against: number };
   url: string;

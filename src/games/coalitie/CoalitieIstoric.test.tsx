@@ -239,6 +239,42 @@ describe("CoalitieIstoric: the picker", () => {
     expect((screen.getByLabelText("Data") as HTMLInputElement).max).toBe("2026-11-23");
   });
 
+  it("ends the range on `today` when the legislature's planned end is later, and refuses a typed day after it", () => {
+    const onPick = vi.fn();
+    const running = { ...istoricFixture.legislature, endsOn: "2028-12-20" };
+    setup({ legislature: running, legislatures: [running], date: "2026-11-25" }, "ro", onPick, "2026-11-25");
+    const date = screen.getByLabelText("Data") as HTMLInputElement;
+    expect(date.max).toBe("2026-11-25");
+    expect(screen.getByText("Poți alege o zi între 10.01.2020 și 25.11.2026.")).toBeTruthy();
+    fireEvent.change(date, { target: { value: "2027-06-01" } });
+    expect(onPick).not.toHaveBeenCalled();
+    fireEvent.blur(date);
+    expect(date.value).toBe("2026-11-25");
+    fireEvent.change(date, { target: { value: "2026-11-24" } });
+    expect(onPick).toHaveBeenCalledWith("leg-id", "2026-11-24");
+  });
+
+  it("keeps the planned end when it is already past", () => {
+    setup({}, "ro", () => {}, "2026-11-25");
+    expect(screen.getByText("Poți alege o zi între 10.01.2020 și 10.01.2024.")).toBeTruthy();
+  });
+
+  it("clamps a legislature change to `today` when the new legislature's planned end is later", () => {
+    const onPick = vi.fn();
+    const planned = { id: "leg-planned", label: "Legislatura în curs", startsOn: "2024-01-10", endsOn: "2028-12-20" };
+    setup({ date: "2030-01-01", legislatures: [...istoricFixture.legislatures, planned] }, "ro", onPick, "2026-11-25");
+    fireEvent.change(screen.getByLabelText("Legislatura"), { target: { value: "leg-planned" } });
+    expect(onPick).toHaveBeenCalledWith("leg-planned", "2026-11-25");
+  });
+
+  it("clamps a legislature change to its first day when it has not started yet", () => {
+    const onPick = vi.fn();
+    const future = { id: "leg-future", label: "Legislatura viitoare", startsOn: "2027-01-10", endsOn: "2031-01-10" };
+    setup({ date: "2030-01-01", legislatures: [...istoricFixture.legislatures, future] }, "ro", onPick, "2026-11-25");
+    fireEvent.change(screen.getByLabelText("Legislatura"), { target: { value: "leg-future" } });
+    expect(onPick).toHaveBeenCalledWith("leg-future", "2027-01-10");
+  });
+
   it("clamps a legislature change to `today` when the new legislature has no end yet", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2001, 0, 1, 12, 0, 0));
@@ -339,10 +375,11 @@ describe("CoalitieIstoric: what happened", () => {
     expect(screen.getByRole("link", { name: "Sursa fictivă" }).getAttribute("href")).toBe("https://example.org/sursa");
   });
 
-  it("includes both ends of a government's term and nothing outside it", async () => {
+  it("includes a government from its first day up to, but not including, its end day", async () => {
     for (const [date, shown] of [
       ["2021-03-01", true],
-      ["2023-03-01", true],
+      ["2023-02-28", true],
+      ["2023-03-01", false],
       ["2021-02-28", false],
       ["2023-03-02", false],
     ] as const) {
@@ -358,7 +395,7 @@ describe("CoalitieIstoric: what happened", () => {
     }
   });
 
-  it("treats a government without an end date as in office until the `today` prop", async () => {
+  it("treats a government without an end date as still in office, whatever the clock says", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2001, 0, 1, 12, 0, 0));
     const [government] = istoricFixture.governments;
@@ -369,13 +406,12 @@ describe("CoalitieIstoric: what happened", () => {
     expect(screen.getByText("Perioada: din 01.03.2021, încă în funcție")).toBeTruthy();
   });
 
-  it("lists every overlapping government and says when a government is technocratic", async () => {
+  it("lists every overlapping government", async () => {
     const [government] = istoricFixture.governments;
     const second = {
       ...government!,
       slug: "al-doilea",
       name: "Al doilea guvern fictiv",
-      technocratic: true,
       supportPartyIds: [],
       investiture: undefined,
       url: "https://example.org/al-doilea",
@@ -384,8 +420,77 @@ describe("CoalitieIstoric: what happened", () => {
     await user.click(reveal());
     expect(screen.getByRole("link", { name: "Guvernul Fictiv" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Al doilea guvern fictiv" })).toBeTruthy();
-    expect(screen.getAllByText("Guvern tehnocrat.")).toHaveLength(1);
     expect(screen.getAllByText(/^Învestitura din/)).toHaveLength(1);
+  });
+
+  it("shows only the new government on the day of a handover, and a one-day government on its day", async () => {
+    const [government] = istoricFixture.governments;
+    const next = {
+      ...government!,
+      slug: "urmatorul",
+      name: "Guvernul următor",
+      startsOn: "2023-03-01",
+      endsOn: "2024-01-01",
+      url: "https://example.org/urmatorul",
+    };
+    const oneDay = {
+      ...government!,
+      slug: "o-zi",
+      name: "Guvernul de o zi",
+      startsOn: "2022-02-02",
+      endsOn: "2022-02-02",
+      url: "https://example.org/o-zi",
+    };
+    const handover = setup({ governments: [government!, next, oneDay], date: "2023-03-01" });
+    await handover.user.click(reveal());
+    expect(screen.getByRole("link", { name: "Guvernul următor" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Guvernul Fictiv" })).toBeNull();
+    handover.unmount();
+    const single = setup({ governments: [government!, next, oneDay], date: "2022-02-02" });
+    await single.user.click(reveal());
+    expect(screen.getByRole("link", { name: "Guvernul de o zi" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Guvernul Fictiv" })).toBeTruthy();
+  });
+
+  describe("a prime minister without a party", () => {
+    const [government] = istoricFixture.governments;
+    const technocratic = (governingPartyIds: string[]) => ({ ...government!, technocratic: true, governingPartyIds, supportPartyIds: [] });
+
+    it("says the government is technocratic only when no party governs", async () => {
+      const { user } = setup({ governments: [technocratic([])] });
+      await user.click(reveal());
+      expect(screen.getByText("Guvern tehnocrat.")).toBeTruthy();
+      expect(screen.queryByText("Prim-ministrul nu era membru al unui partid.")).toBeNull();
+      expect(screen.queryByText(/Partide la guvernare/)).toBeNull();
+    });
+
+    it("says the same in English", async () => {
+      const { user } = setup({ governments: [technocratic([])] }, "en");
+      await user.click(screen.getByRole("button", { name: "Show what happened" }));
+      expect(screen.getByText("Technocratic government.")).toBeTruthy();
+    });
+
+    it("says only that the prime minister had no party when parties govern", async () => {
+      const { user } = setup({ governments: [technocratic(["p1", "p3"])] });
+      await user.click(reveal());
+      expect(screen.getByText("Partide la guvernare: Unu, Trei")).toBeTruthy();
+      expect(screen.getByText("Prim-ministrul nu era membru al unui partid.")).toBeTruthy();
+      expect(screen.queryByText("Guvern tehnocrat.")).toBeNull();
+    });
+
+    it("says the same in English when parties govern", async () => {
+      const { user } = setup({ governments: [technocratic(["p1"])] }, "en");
+      await user.click(screen.getByRole("button", { name: "Show what happened" }));
+      expect(screen.getByText("The prime minister was not a party member.")).toBeTruthy();
+      expect(screen.queryByText("Technocratic government.")).toBeNull();
+    });
+
+    it("says neither when the prime minister had a party", async () => {
+      const { user } = setup();
+      await user.click(reveal());
+      expect(screen.queryByText("Guvern tehnocrat.")).toBeNull();
+      expect(screen.queryByText("Prim-ministrul nu era membru al unui partid.")).toBeNull();
+    });
   });
 
   it("names the parties it knows and counts the ids it cannot find, in Romanian", async () => {

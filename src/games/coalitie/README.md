@@ -22,6 +22,10 @@ The data holds Romanian names for parties, governments and source labels. The en
 - **D'Hondt:** a quotient tie goes to the higher original weight, then to the lower `id`; the parties are walked in that fixed order, so the result never depends on the order they arrive in. A tolerance of 1e-9 keeps float noise from deciding a tie.
 - **Electoral threshold** (Simulare): 5% for a single party, 8, 9 and 10% for alliances of two, three and four or more parties. A list under its threshold gets no seats; the `other` entry never gets any.
 - **Minorities** (Simulare): their deputy seats are fixed and are not shared by the lists; they only choose a role.
+- **Typed seats** (Simulare): once the seats are recalculated, a list with typed seats keeps them in that chamber (never past the chamber's pool) and its share no longer counts there; D'Hondt shares only the seats left among the other lists.
+- **The Senate** (Simulare): a list's share is its share of the deputies' list. The Senate is recalculated from the same shares, not from the Senate votes.
+- **Governments in the reveal** (Istoric): a government is in office from its first day up to, but not including, its end day, so on a handover day only the new one shows. The last day the player can pick is the earlier of the legislature's end and `today`.
+- **Technocratic** (Istoric): the reveal says "technocratic" only when no party governed. When parties governed under a prime minister with no party card, it says only that the prime minister was not a party member.
 - **Order:** seats descending, then `shortName` with `localeCompare(…, "ro")`, then `id`. A party with no colour is drawn in `#8e8ca8`.
 
 ## The JPG

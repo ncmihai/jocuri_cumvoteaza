@@ -113,7 +113,11 @@ export const T = {
   govParties: { ro: "Partide la guvernare: {list}", en: "Governing parties: {list}" },
   govSupport: { ro: "Sprijin în Parlament: {list}", en: "Parliamentary support: {list}" },
   moreParties: { ro: "și încă {n}", en: "and {n} more" },
-  govTechnocratic: { ro: "Guvern tehnocrat.", en: "A technocratic government." },
+  govTechnocratic: { ro: "Guvern tehnocrat.", en: "Technocratic government." },
+  govPrimeMinisterNoParty: {
+    ro: "Prim-ministrul nu era membru al unui partid.",
+    en: "The prime minister was not a party member.",
+  },
   govInvestiture: {
     ro: "Învestitura din {date}: {for} voturi pentru, {against} împotrivă.",
     en: "Investiture on {date}: {for} votes for, {against} against.",
@@ -154,8 +158,8 @@ export const T = {
   simBack: { ro: "Înapoi la rezultatul real", en: "Back to the real result" },
   simApprox: { ro: "Aproximare", en: "Approximation" },
   simApproxNote: {
-    ro: "Mandatele sunt recalculate din procente cu metoda D'Hondt, separat pentru fiecare cameră, iar pragul electoral depinde de numărul de partide din alianță. Rezultatul oficial urmează regulile legii electorale și poate diferi.",
-    en: "Seats are recalculated from the shares with the D'Hondt method, separately for each chamber, and the electoral threshold depends on the number of parties in the alliance. The official result follows the rules of the electoral law and can differ.",
+    ro: "Mandatele sunt recalculate din procente cu metoda D'Hondt, separat pentru fiecare cameră, iar pragul electoral depinde de numărul de partide din alianță. Senatul folosește aceleași procente. Rezultatul oficial urmează regulile legii electorale și poate diferi.",
+    en: "Seats are recalculated from the shares with the D'Hondt method, separately for each chamber, and the electoral threshold depends on the number of parties in the alliance. The Senate uses the same shares. The official result follows the rules of the electoral law and can differ.",
   },
   simSeatsGiven: {
     ro: "Mandate împărțite listelor: {d} din {dp} la Camera Deputaților, {s} din {sp} la Senat.",

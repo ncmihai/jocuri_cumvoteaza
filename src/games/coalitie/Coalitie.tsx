@@ -14,7 +14,10 @@ export interface CoalitieProps {
   history: CoalitionHistoryData;
   sim: CoalitionSimData;
   locale: Locale;
-  /** Today as an ISO date (yyyy-mm-dd), given by the page so server and browser agree. */
+  /**
+   * Today as an ISO date (yyyy-mm-dd), given by the page so server and browser agree.
+   * It caps every legislature in mode Istoric: no day after it can be picked, whatever the legislature's planned end.
+   */
   today: string;
   /** The player chose another legislature or day in mode Istoric. */
   onPick: (legislatureId: string, date: string) => void;

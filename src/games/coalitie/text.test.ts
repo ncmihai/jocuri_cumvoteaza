@@ -28,6 +28,11 @@ describe("text", () => {
     expect(placeholders(T.imageFooter.ro)).toEqual([]);
   });
 
+  it("says in the approximation note that the Senate uses the same shares", () => {
+    expect(T.simApproxNote.ro).toContain("Senatul folosește aceleași procente.");
+    expect(T.simApproxNote.en).toContain("The Senate uses the same shares.");
+  });
+
   it("fills placeholders and leaves unknown ones as written", () => {
     expect(fill("{a} din {b}, {c}", { a: 1, b: "x" })).toBe("1 din x, {c}");
     expect(fill(T.headline.ro, { n: 250, needed: 233 })).toBe(
