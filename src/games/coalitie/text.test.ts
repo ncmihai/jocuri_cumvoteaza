@@ -59,6 +59,12 @@ describe("text", () => {
     }
   });
 
+  it("keeps the footer of the picture fixed: the address and that it is a simulation", () => {
+    expect(T.imageFooter.ro).toBe("cumvoteaza.ncmihai.dev/jocuri · simulare, nu rezultat real");
+    expect(T.imageFooter.en).toBe("cumvoteaza.ncmihai.dev/jocuri · a simulation, not a real result");
+    expect(placeholders(T.imageFooter.ro)).toEqual([]);
+  });
+
   it("fills placeholders and leaves unknown ones as written", () => {
     expect(fill("{a} din {b}, {c}", { a: 1, b: "x" })).toBe("1 din x, {c}");
     expect(fill(T.headline.ro, { n: 250, needed: 233 })).toBe(

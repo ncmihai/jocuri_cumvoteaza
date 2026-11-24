@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { fakeContext } from "../../kit/__fixtures__/fake-context";
 import type { Locale } from "../../types";
 import { simulareFixture } from "./__fixtures__/simulare";
 import { CoalitieSimulare } from "./CoalitieSimulare";
@@ -621,3 +622,163 @@ describe("CoalitieSimulare: English and the keyboard", () => {
     expect(screen.getByRole("region", { name: "Coaliția: simulare" })).toBeTruthy();
   });
 });
+
+describe("CoalitieSimulare: saving the image", () => {
+  const original = { create: Reflect.get(URL, "createObjectURL"), revoke: Reflect.get(URL, "revokeObjectURL") };
+  afterEach(() => {
+    vi.restoreAllMocks();
+    Object.assign(URL, { createObjectURL: original.create, revokeObjectURL: original.revoke });
+  });
+
+  /** jsdom has no canvas: a fake 2d context, a canvas that hands over its blob when the test says so, a download that is only recorded. */
+  function stubBrowser(options: { context?: boolean } = {}) {
+    const fake = fakeContext();
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation((() =>
+      options.context === false ? null : fake.ctx) as never);
+    const waiting: BlobCallback[] = [];
+    const toBlob = vi
+      .spyOn(HTMLCanvasElement.prototype, "toBlob")
+      .mockImplementation((callback: BlobCallback) => void waiting.push(callback));
+    const downloads: Array<{ name: string; href: string }> = [];
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      downloads.push({ name: this.download, href: this.href });
+    });
+    Object.assign(URL, { createObjectURL: vi.fn(() => "blob:fake"), revokeObjectURL: vi.fn() });
+    return { fake, toBlob, downloads, waiting, hand: () => waiting.shift()!(new Blob(["jpg"], { type: "image/jpeg" })) };
+  }
+  const saveButton = (name = "Salvează imaginea") => screen.getByRole("button", { name }) as HTMLButtonElement;
+
+  it("has a button that says what it does, in both languages", () => {
+    setup();
+    expect(saveButton().disabled).toBe(false);
+    setup({}, "en");
+    expect(screen.getByRole("button", { name: "Save the image" })).toBeTruthy();
+  });
+
+  it("draws every seat, the coalition and its support, the outcome and the footer, and downloads a JPG named after the election", async () => {
+    const browser = stubBrowser();
+    const { user } = setup();
+    await user.click(roleRadio("Unu", "Coaliție"));
+    await user.click(roleRadio("Doi", "Sprijin"));
+    await user.click(saveButton());
+    await waitFor(() => expect(browser.toBlob).toHaveBeenCalledTimes(1));
+    expect(browser.toBlob.mock.calls[0]![1]).toBe("image/jpeg");
+    browser.hand();
+    await waitFor(() => expect(browser.downloads).toHaveLength(1));
+    expect(browser.downloads[0]).toEqual({ name: "coalitie-simulare-el-2.jpg", href: "blob:fake" });
+
+    expect(browser.fake.calls.filter((c) => c.name === "arc")).toHaveLength(466);
+    const drawn = browser.fake.drawnTexts.map((d) => d.text);
+    const status =
+      "Guvern minoritar: coaliția are 187, cu partidele de sprijin 327, din 234 voturi necesare.";
+    const headline = "Coaliția are 187 din 234 voturi necesare la învestire.";
+    const known = [
+      "COALIȚIA: SIMULARE",
+      "COALIȚIE",
+      "Unu",
+      "187",
+      "SPRIJIN",
+      "Doi",
+      "140",
+      "cumvoteaza.ncmihai.dev/jocuri · simulare, nu rezultat real",
+    ];
+    for (const text of known) expect(drawn, text).toContain(text);
+    // nothing else but the outcome, in its own words
+    expect(drawn.filter((text) => !known.includes(text)).join(" ")).toBe(`${headline} ${status}`);
+    // a list in opposition is not drawn
+    expect(drawn).not.toContain("Trei");
+    expect(drawn).not.toContain("Patru");
+  });
+
+  it("keeps the button disabled while it draws and saves, and enables it again after", async () => {
+    const browser = stubBrowser();
+    const { user } = setup();
+    await user.click(saveButton());
+    await waitFor(() => expect(browser.toBlob).toHaveBeenCalledTimes(1));
+    expect(saveButton().disabled).toBe(true);
+    await user.click(saveButton());
+    expect(browser.toBlob).toHaveBeenCalledTimes(1);
+    browser.hand();
+    await waitFor(() => expect(saveButton().disabled).toBe(false));
+    expect(browser.downloads).toHaveLength(1);
+  });
+
+  it("is in English with the English footer", async () => {
+    const browser = stubBrowser();
+    const { user } = setup({}, "en");
+    await user.click(screen.getByRole("button", { name: "Save the image" }));
+    await waitFor(() => expect(browser.toBlob).toHaveBeenCalled());
+    const drawn = browser.fake.drawnTexts.map((d) => d.text);
+    expect(drawn).toContain("THE COALITION: SIMULATION");
+    expect(drawn).toContain("cumvoteaza.ncmihai.dev/jocuri · a simulation, not a real result");
+    expect(drawn).toContain("You have not picked any party yet.");
+  });
+
+  it("with nobody chosen draws the empty hemicycle and the line that says so", async () => {
+    const browser = stubBrowser();
+    const { user } = setup();
+    await user.click(saveButton());
+    await waitFor(() => expect(browser.toBlob).toHaveBeenCalled());
+    expect(browser.fake.calls.filter((c) => c.name === "arc")).toHaveLength(466);
+    expect(browser.fake.drawnTexts.map((d) => d.text)).toEqual([
+      "COALIȚIA: SIMULARE",
+      "Coaliția are 0 din 234 voturi necesare la învestire.",
+      "Nu ai ales încă niciun partid.",
+      "cumvoteaza.ncmihai.dev/jocuri · simulare, nu rezultat real",
+    ]);
+  });
+
+  it("draws a party added by the player under its own name", async () => {
+    const browser = stubBrowser();
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Adaugă partid nou" }));
+    await user.click(roleRadio("Partid nou A", "Coaliție"));
+    await user.click(saveButton());
+    await waitFor(() => expect(browser.toBlob).toHaveBeenCalled());
+    const drawn = browser.fake.drawnTexts.map((d) => d.text);
+    expect(drawn).toContain("Partid nou A");
+  });
+
+  it("writes only characters a file name can hold, and the font family of the page", async () => {
+    const browser = stubBrowser();
+    const { user, container } = renderWithElection("a/b c?d", "Space Grotesk");
+    await user.click(saveButton());
+    await waitFor(() => expect(browser.toBlob).toHaveBeenCalled());
+    browser.hand();
+    await waitFor(() => expect(browser.downloads).toHaveLength(1));
+    expect(browser.downloads[0]!.name).toBe("coalitie-simulare-a-b-c-d.jpg");
+    expect(browser.fake.drawnTexts[0]!.font).toContain("Space Grotesk");
+    expect(browser.fake.drawnTexts[0]!.font.endsWith(", sans-serif")).toBe(true);
+    expect(container.querySelector(".jc-root")).toBeTruthy();
+  });
+
+  it("does nothing, and the button works again, when the browser gives no canvas context", async () => {
+    const browser = stubBrowser({ context: false });
+    const { user } = setup();
+    await user.click(saveButton());
+    await waitFor(() => expect(saveButton().disabled).toBe(false));
+    expect(browser.toBlob).not.toHaveBeenCalled();
+    expect(browser.downloads).toEqual([]);
+  });
+
+  it("does not fail when the game is closed before the file is ready", async () => {
+    const browser = stubBrowser();
+    const { user, unmount } = setup();
+    await user.click(saveButton());
+    await waitFor(() => expect(browser.toBlob).toHaveBeenCalled());
+    unmount();
+    expect(() => browser.hand()).not.toThrow();
+  });
+});
+
+/** Renders the game for an election with this id, on a page that sets this display font. */
+function renderWithElection(electionId: string, font: string) {
+  const user = userEvent.setup();
+  const data: CoalitionSimData = { ...simulareFixture, election: { ...simulareFixture.election, id: electionId } };
+  const view = render(
+    <div style={{ "--jc-font-display": font } as React.CSSProperties}>
+      <CoalitieSimulare data={data} locale="ro" onPickElection={() => {}} />
+    </div>,
+  );
+  return { user, ...view };
+}

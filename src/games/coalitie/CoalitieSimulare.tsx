@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Box } from "../../kit/Box";
 import { Hemicycle } from "../../kit/Hemicycle";
 import { partyColor } from "../../kit/color";
+import { downloadJpg, fontFamilyOf, imageModel, renderCanvas } from "../../kit/export-image";
 import type { Locale, Text } from "../../types";
 import { sortParties, thresholdFor } from "./logic";
 import type { Role } from "./logic";
@@ -60,9 +61,11 @@ export function CoalitieSimulare(props: CoalitieSimulareProps) {
 function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
   const t = (text: Text) => text[locale];
   const uid = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<SimState>(() => initialState(data));
   // While a slider is dragged the rows keep their order: moving the row under the pointer ends the drag.
   const [frozen, setFrozen] = useState<string[] | null>(null);
+  const [saving, setSaving] = useState(false);
   // Takes the drag's release listeners off the window: at the end of a drag, on a new drag, on unmount.
   const dropRelease = useRef<(() => void) | null>(null);
   useEffect(() => () => dropRelease.current?.(), []);
@@ -102,6 +105,32 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
       : outcome.outcome === "minority-supported"
         ? fill(t(T.simMinoritySupported), { n: outcome.coalition, w: outcome.withSupport, needed: outcome.needed })
         : t(T.statusNoMajority);
+
+  /**
+   * The picture of the screen: the hemicycle with the coalition and its support, the
+   * outcome lines and a fixed footer. Names and numbers come from the data and the
+   * state, words from text.ts; nothing the player typed is drawn.
+   */
+  async function saveImage() {
+    setSaving(true);
+    try {
+      // A web font the page uses is ready before the canvas asks for it.
+      await document.fonts?.ready;
+      const section = (role: Role, label: Text) => inRole(role).map((group) => ({ ...group, section: t(label) }));
+      const model = imageModel({
+        title: t(T.simulareTitle),
+        lines: [headline, statusLine],
+        seats: [...section("coalition", T.roleCoalition), ...section("support", T.roleSupport)],
+        total: sim.total,
+        footer: t(T.imageFooter),
+        fontFamily: fontFamilyOf(rootRef.current),
+      });
+      const canvas = renderCanvas(model);
+      if (canvas) await downloadJpg(canvas, `coalitie-simulare-${data.election.id.replace(/[^\w-]+/g, "-")}.jpg`);
+    } finally {
+      setSaving(false);
+    }
+  }
 
   function freezeOrder() {
     dropRelease.current?.();
@@ -185,7 +214,7 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
   }
 
   return (
-    <div className="jc-root">
+    <div className="jc-root" ref={rootRef}>
       <Box as="section" title={t(T.simulareTitle)} headingLevel={2}>
         <p>{t(T.simulareIntro)}</p>
         <div className="jc-fieldgroup">
@@ -259,6 +288,11 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
               {fill(t(T.breakdown), { d: sim.coalition.deputies, s: sim.coalition.senate, n: outcome.coalition })}
             </p>
             <p className="jc-status">{statusLine}</p>
+          </div>
+          <div className="jc-row">
+            <button type="button" className="jc-button" disabled={saving} onClick={saveImage}>
+              {t(T.saveImage)}
+            </button>
           </div>
         </Box>
 

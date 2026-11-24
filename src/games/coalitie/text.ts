@@ -163,6 +163,13 @@ export const T = {
     en: "Minority government: the coalition has {n}, with the support parties {w}, of the {needed} votes needed.",
   },
 
+  // The picture of a simulation: the button and the fixed footer drawn on it
+  saveImage: { ro: "Salvează imaginea", en: "Save the image" },
+  imageFooter: {
+    ro: "cumvoteaza.ncmihai.dev/jocuri · simulare, nu rezultat real",
+    en: "cumvoteaza.ncmihai.dev/jocuri · a simulation, not a real result",
+  },
+
   // The mode switch
   tabsLabel: { ro: "Modul de joc", en: "Game mode" },
   tabIstoric: { ro: "Istoric", en: "History" },
