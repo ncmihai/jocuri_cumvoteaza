@@ -1,7 +1,7 @@
 {
   "name": "jocuri-cumvoteaza",
   "version": "0.1.0",
-  "description": "Mini-games for cumvoteaza.ro: Romanian politics data as small, neutral, shareable games.",
+  "description": "Mini-games for cumvoteaza.ncmihai.dev: Romanian politics data as small, neutral, shareable games.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [

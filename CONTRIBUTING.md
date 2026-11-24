@@ -21,7 +21,7 @@ A game is one folder, one registry line and one sample.
 1. **One folder, `src/games/<slug>/`**, with a lowercase slug of letters, digits and hyphens:
    - the component (`<Name>.tsx`): it takes the data and the `locale` as props, never fetches anything, and asks the page to do the navigating (`onPick`-style callbacks);
    - `types.ts`: the data contract, the shape the site's loader fills;
-   - `text.ts`: every visible string, as `{ ro, en }`;
+   - `text.ts`: every visible string, as an exported object of `{ ro, en }` pairs (the shared grading test loads it);
    - `logic.ts`: the pure arithmetic, with `logic.test.ts` next to it;
    - `README.md`: what the game shows, what data it needs and how it computes.
 2. **One registry line** in `src/registry.ts` (`GAMES`): `slug`, `title` and `blurb` in `ro` and `en`, `minutes`, `style` (`"board"` or `"noir"`) and `since` (the version that first ships it). Export the component and its data types from `src/index.ts`.
@@ -53,7 +53,7 @@ These are copied word for word from the design of the games (the "Anti-goals" of
 
 Two more rules follow from them. There are no rankings or best/worst lists of individuals. And what a game shows comes with its source.
 
-The words in `text.ts` are checked by a test: nothing there grades a coalition, a party or the player ("good", "bad", "win", "fail", scores, stars and the like are not allowed, in either language). If you add a game with a quiz, it asks only for facts (the outcome of a vote, an amount).
+A shared test, `src/grading.test.ts`, loads `src/games/<slug>/text.ts` of every game folder and checks every `{ ro, en }` pair it exports, in both languages, plus the titles and blurbs in the registry. Nothing there may grade a coalition, a party or the player: words such as "good", "bad", "win", "fail", "score" and "stars" (and their Romanian forms) fail the test. So a game's `text.ts` must exist and export its copy as an object whose values are `{ ro, en }` pairs, and every visible string must live there, because a string written anywhere else is not checked. The word list catches only the obvious cases; the rules above apply to everything else, and reviewers read the copy against them. If you add a game with a quiz, it asks only for facts (the outcome of a vote, an amount).
 
 ## Language and diacritics
 

@@ -3,6 +3,26 @@
  * Its classes start with pg-, so they cannot be mistaken for the kit's jc- classes.
  */
 
+/*
+ * The fonts the site self-hosts, copied from it (latin subsets, one variable file each) with their
+ * licences beside them in fonts/. Nothing is loaded from another host.
+ */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./fonts/bricolage-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   margin: 0;
   background: #e3d6b4;

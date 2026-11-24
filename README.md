@@ -6,7 +6,7 @@
 
 Mini-jocuri despre politica României, făcute pentru [cumvoteaza.ncmihai.dev](https://cumvoteaza.ncmihai.dev): date publice, mici, neutre și ușor de dat mai departe. Fiecare joc durează 1–3 minute și se termină trimițând înapoi la datele reale.
 
-Pachetul conține componente React, un stil comun („carton de joc de societate”, clase `jc-`) și datele-mostră cu care sunt încercate. Jocurile calculează, nu dau note: niciun partid nu apare favorizat sau luat în râs, nu există scor, stele sau „răspuns corect” la o politică. Regulile sunt în [CONTRIBUTING.md](CONTRIBUTING.md).
+Pachetul conține componente React și un stil comun („carton de joc de societate”, clase `jc-`). Depozitul are în plus mostrele de date cu care sunt încercate jocurile (în `data/`, nu în pachetul publicat) și un loc de probă local. Jocurile calculează, nu dau note: niciun partid nu apare favorizat sau luat în râs, nu există scor, stele sau „răspuns corect” la o politică. Regulile sunt în [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Ce e în 0.1.0
 
@@ -49,7 +49,7 @@ Pagina decide ce se întâmplă la `onPick`, `onPickElection` și `onMode` (un l
 
 ### Date
 
-Folderul [`data/`](data/) are mostre mici și reale, cu sursele în [`data/SOURCES.md`](data/SOURCES.md). Mostre mici; setul complet e pe cumvoteaza.ncmihai.dev.
+Folderul [`data/`](data/) din depozit are mostre mici și reale (nu intră în pachetul publicat), cu sursele în [`data/SOURCES.md`](data/SOURCES.md). Mostre mici; setul complet e pe cumvoteaza.ncmihai.dev.
 
 ### Contribuții și licență
 
@@ -61,7 +61,7 @@ Codul este sub licență MIT ([LICENSE](LICENSE)). Fișierele din `data/` păstr
 
 Mini-games about Romanian politics, made for [cumvoteaza.ncmihai.dev](https://cumvoteaza.ncmihai.dev): small, neutral, shareable games on public data. Each game takes 1–3 minutes and ends by pointing back to the real data.
 
-The package holds React components, a shared look (a "cardboard board game", `jc-` classes) and the sample data they are tried on. The games compute, they do not grade: no party looks favoured or mocked, and there is no score, no stars and no "right answer" about policy. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The package holds React components and a shared look (a "cardboard board game", `jc-` classes). The repository also holds the sample data the games are tried on (in `data/`, not in the published package) and a local playground. The games compute, they do not grade: no party looks favoured or mocked, and there is no score, no stars and no "right answer" about policy. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### What is in 0.1.0
 
@@ -104,7 +104,7 @@ The page decides what `onPick`, `onPickElection` and `onMode` do (a link, a quer
 
 ### Data
 
-The [`data/`](data/) folder holds small, real samples, with their sources in [`data/SOURCES.md`](data/SOURCES.md). Mostre mici; setul complet e pe cumvoteaza.ncmihai.dev (small samples; the full set is on cumvoteaza.ncmihai.dev).
+The [`data/`](data/) folder in the repository holds small, real samples (they are not in the published package), with their sources in [`data/SOURCES.md`](data/SOURCES.md). Mostre mici; setul complet e pe cumvoteaza.ncmihai.dev (small samples; the full set is on cumvoteaza.ncmihai.dev).
 
 ### Contributing and licence
 

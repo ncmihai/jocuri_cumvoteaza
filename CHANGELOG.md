@@ -17,3 +17,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `README.md` (Romanian, then English), `CONTRIBUTING.md` and a README for the Coaliția game.
 - Coaliția: the unaffiliated, the minorities and the rest of the lists are named in the page's language, whatever name the data carries; when the data has no list of ministries for a day, the cabinet step says so in one line and the prime-minister pick still works.
 - The copy test also checks the docs, the samples and the playground for the cedilla; `npm run typecheck` also checks the playground.
+- A shared test checks the `text.ts` of every game (and the registry's titles and blurbs) for words that grade; a test checks the sums of the sample files and opens the game on them in both languages.
+- The playground serves the site's Bricolage Grotesque and Inter from `playground/fonts/` (with their licences), and loads nothing from another host.
