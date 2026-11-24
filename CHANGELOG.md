@@ -12,3 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Package scaffold: ESM build with tsup, Vitest, TypeScript.
 - Game registry (`GAMES`) and shared types (`Locale`, `Text`, `GameMeta`, `GameStyle`).
 - Data contract for the coalition game (`CoalitionHistoryData`, `CoalitionSimData` and related types).
+- Local playground (`npm run playground`, a dev tool that is not part of the package): runs the games on the sample files, with an RO/EN switch.
+- Real sample data in `data/` (two history legislatures and one election) with their origin and terms in `data/SOURCES.md`.
+- `README.md` (Romanian, then English), `CONTRIBUTING.md` and a README for the Coaliția game.
+- Coaliția: the unaffiliated, the minorities and the rest of the lists are named in the page's language, whatever name the data carries; when the data has no list of ministries for a day, the cabinet step says so in one line and the prime-minister pick still works.
+- The copy test also checks the docs, the samples and the playground for the cedilla; `npm run typecheck` also checks the playground.

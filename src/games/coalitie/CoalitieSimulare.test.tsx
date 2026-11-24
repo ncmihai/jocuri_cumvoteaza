@@ -782,3 +782,30 @@ function renderWithElection(electionId: string, font: string) {
   );
   return { user, ...view };
 }
+
+describe("CoalitieSimulare: labels of the other lists", () => {
+  /** The loader's Romanian name for the rest; the page's language must win. */
+  const renamed = simulareFixture.lists.map((list) =>
+    list.id === "other" ? { ...list, shortName: "Rest (nume din date)", name: "Rest (nume din date)" } : list,
+  );
+
+  it("shows the entry in Romanian from text.ts, not the loader's name", () => {
+    setup({ lists: renamed });
+    expect(slider("Altele").value).toBe("4");
+    expect(screen.queryByText(/nume din date/)).toBeNull();
+  });
+
+  it("shows the entry in English", () => {
+    setup({ lists: renamed }, "en");
+    expect((screen.getByRole("slider", { name: "Share: Other lists" }) as HTMLInputElement).value).toBe("4");
+    expect(screen.queryByText(/nume din date/)).toBeNull();
+    expect(screen.queryByText("Altele")).toBeNull();
+  });
+
+  it("shows the minorities block in English", () => {
+    setup({}, "en");
+    expect(screen.getByText("National minorities")).toBeTruthy();
+    expect(screen.getByText("17 deputy seats, these do not change")).toBeTruthy();
+    expect(screen.getByRole("radiogroup", { name: "Role: National minorities" })).toBeTruthy();
+  });
+});

@@ -1,0 +1,411 @@
+{
+  "legislature": {
+    "id": "leg-2024-2028",
+    "label": "2024-2028",
+    "startsOn": "2024-12-21",
+    "endsOn": "2028-12-20"
+  },
+  "legislatures": [
+    {
+      "id": "leg-2024-2028",
+      "label": "2024-2028",
+      "startsOn": "2024-12-21",
+      "endsOn": "2028-12-20"
+    },
+    {
+      "id": "leg-2020-2024",
+      "label": "2020-2024",
+      "startsOn": "2020-12-21",
+      "endsOn": "2024-12-20"
+    },
+    {
+      "id": "leg-2016-2020",
+      "label": "2016-2020",
+      "startsOn": "2016-12-21",
+      "endsOn": "2020-12-20"
+    },
+    {
+      "id": "leg-2012-2016",
+      "label": "2012-2016",
+      "startsOn": "2012-12-19",
+      "endsOn": "2016-12-20"
+    },
+    {
+      "id": "leg-2008-2012",
+      "label": "2008-2012",
+      "startsOn": "2008-12-15",
+      "endsOn": "2012-12-18"
+    },
+    {
+      "id": "leg-2004-2008",
+      "label": "2004-2008",
+      "startsOn": "2004-12-17",
+      "endsOn": "2008-12-14"
+    },
+    {
+      "id": "leg-2000-2004",
+      "label": "2000-2004",
+      "startsOn": "2000-12-11",
+      "endsOn": "2004-12-16"
+    },
+    {
+      "id": "leg-1996-2000",
+      "label": "1996-2000",
+      "startsOn": "1996-11-22",
+      "endsOn": "2000-12-10"
+    },
+    {
+      "id": "leg-1992-1996",
+      "label": "1992-1996",
+      "startsOn": "1992-10-16",
+      "endsOn": "1996-11-21"
+    },
+    {
+      "id": "leg-1990-1992",
+      "label": "1990-1992",
+      "startsOn": "1990-06-18",
+      "endsOn": "1992-10-15"
+    }
+  ],
+  "date": "2025-07-01",
+  "seatsOccupied": {
+    "deputies": 330,
+    "senate": 134
+  },
+  "parties": [
+    {
+      "id": "party-psd",
+      "shortName": "PSD",
+      "name": "Partidul Social Democrat",
+      "color": "#d71920",
+      "kind": "party",
+      "deputies": 92,
+      "senators": 38
+    },
+    {
+      "id": "party-aur",
+      "shortName": "AUR",
+      "name": "Alianța pentru Unirea Românilor",
+      "color": "#111827",
+      "kind": "party",
+      "deputies": 60,
+      "senators": 28
+    },
+    {
+      "id": "party-pnl",
+      "shortName": "PNL",
+      "name": "Partidul Național Liberal",
+      "color": "#f2c230",
+      "kind": "party",
+      "deputies": 50,
+      "senators": 22
+    },
+    {
+      "id": "party-usr",
+      "shortName": "USR",
+      "name": "Uniunea Salvați România",
+      "color": "#1d71b8",
+      "kind": "party",
+      "deputies": 40,
+      "senators": 19
+    },
+    {
+      "id": "unaffiliated",
+      "shortName": "Neafiliați",
+      "name": "Parlamentari neafiliați",
+      "color": null,
+      "kind": "unaffiliated",
+      "deputies": 18,
+      "senators": 17
+    },
+    {
+      "id": "party-udmr",
+      "shortName": "UDMR",
+      "name": "Uniunea Democrată Maghiară din România",
+      "color": "#159447",
+      "kind": "party",
+      "deputies": 22,
+      "senators": 10
+    },
+    {
+      "id": "party-minoritati",
+      "shortName": "Minorități",
+      "name": "Minorități naționale",
+      "color": "#64748b",
+      "kind": "minorities",
+      "deputies": 17,
+      "senators": 0
+    },
+    {
+      "id": "party-sos-ro",
+      "shortName": "SOS RO",
+      "name": "SOS România",
+      "color": "#7f1d1d",
+      "kind": "party",
+      "deputies": 17,
+      "senators": 0
+    },
+    {
+      "id": "party-pot",
+      "shortName": "POT",
+      "name": "Partidul Oamenilor Tineri",
+      "color": "#9333ea",
+      "kind": "party",
+      "deputies": 14,
+      "senators": 0
+    }
+  ],
+  "ministries": [
+    {
+      "id": "ministry-incarnation-externe-2021",
+      "name": {
+        "ro": "Ministerul Afacerilor Externe",
+        "en": "Ministerul Afacerilor Externe"
+      }
+    },
+    {
+      "id": "ministry-incarnation-interne-2021",
+      "name": {
+        "ro": "Ministerul Afacerilor Interne",
+        "en": "Ministerul Afacerilor Interne"
+      }
+    },
+    {
+      "id": "ministry-incarnation-agricultura-2021",
+      "name": {
+        "ro": "Ministerul Agriculturii și Dezvoltării Rurale",
+        "en": "Ministerul Agriculturii și Dezvoltării Rurale"
+      }
+    },
+    {
+      "id": "ministry-incarnation-aparare-2021",
+      "name": {
+        "ro": "Ministerul Apărării Naționale",
+        "en": "Ministerul Apărării Naționale"
+      }
+    },
+    {
+      "id": "ministry-incarnation-cultura-2021",
+      "name": {
+        "ro": "Ministerul Culturii",
+        "en": "Ministerul Culturii"
+      }
+    },
+    {
+      "id": "ministry-incarnation-dezvoltare-2021",
+      "name": {
+        "ro": "Ministerul Dezvoltării, Lucrărilor Publice și Administrației",
+        "en": "Ministerul Dezvoltării, Lucrărilor Publice și Administrației"
+      }
+    },
+    {
+      "id": "ministry-incarnation-economie-digitalizare-antreprenoriat-turism-2024",
+      "name": {
+        "ro": "Ministerul Economiei, Digitalizării, Antreprenoriatului și Turismului",
+        "en": "Ministerul Economiei, Digitalizării, Antreprenoriatului și Turismului"
+      }
+    },
+    {
+      "id": "ministry-incarnation-educatie-cercetare-2024",
+      "name": {
+        "ro": "Ministerul Educației și Cercetării",
+        "en": "Ministerul Educației și Cercetării"
+      }
+    },
+    {
+      "id": "ministry-incarnation-energie-2021",
+      "name": {
+        "ro": "Ministerul Energiei",
+        "en": "Ministerul Energiei"
+      }
+    },
+    {
+      "id": "ministry-incarnation-finante-2021",
+      "name": {
+        "ro": "Ministerul Finanțelor",
+        "en": "Ministerul Finanțelor"
+      }
+    },
+    {
+      "id": "ministry-incarnation-fonduri-europene-2021",
+      "name": {
+        "ro": "Ministerul Investițiilor și Proiectelor Europene",
+        "en": "Ministerul Investițiilor și Proiectelor Europene"
+      }
+    },
+    {
+      "id": "ministry-incarnation-justitie-2021",
+      "name": {
+        "ro": "Ministerul Justiției",
+        "en": "Ministerul Justiției"
+      }
+    },
+    {
+      "id": "ministry-incarnation-mediu-2021",
+      "name": {
+        "ro": "Ministerul Mediului, Apelor și Pădurilor",
+        "en": "Ministerul Mediului, Apelor și Pădurilor"
+      }
+    },
+    {
+      "id": "ministry-incarnation-munca-familie-tineret-solidaritate-2024",
+      "name": {
+        "ro": "Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale",
+        "en": "Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale"
+      }
+    },
+    {
+      "id": "ministry-incarnation-sanatate-2021",
+      "name": {
+        "ro": "Ministerul Sănătății",
+        "en": "Ministerul Sănătății"
+      }
+    },
+    {
+      "id": "ministry-incarnation-transporturi-2021",
+      "name": {
+        "ro": "Ministerul Transporturilor și Infrastructurii",
+        "en": "Ministerul Transporturilor și Infrastructurii"
+      }
+    }
+  ],
+  "technocratAllowed": true,
+  "governments": [
+    {
+      "slug": "ciolacu-i-2023-2024",
+      "name": "Ciolacu I",
+      "startsOn": "2023-06-15",
+      "endsOn": "2024-12-23",
+      "primeMinister": "Ion-Marcel Ciolacu",
+      "governingPartyIds": [
+        "party-pnl",
+        "party-psd"
+      ],
+      "supportPartyIds": [],
+      "technocratic": false,
+      "url": "/governments/ciolacu-i-2023-2024"
+    },
+    {
+      "slug": "ciolacu-ii-2024-2025",
+      "name": "Ciolacu II",
+      "startsOn": "2024-12-23",
+      "endsOn": "2025-05-06",
+      "primeMinister": "Ion-Marcel Ciolacu",
+      "governingPartyIds": [
+        "party-pnl",
+        "party-psd",
+        "party-udmr"
+      ],
+      "supportPartyIds": [],
+      "technocratic": false,
+      "investiture": {
+        "date": "2024-12-23",
+        "for": 240,
+        "against": 143
+      },
+      "url": "/governments/ciolacu-ii-2024-2025"
+    },
+    {
+      "slug": "predoiu-acting-2025",
+      "name": "Predoiu interimar",
+      "startsOn": "2025-05-06",
+      "endsOn": "2025-06-23",
+      "primeMinister": "Marian-Cătălin Predoiu",
+      "governingPartyIds": [],
+      "supportPartyIds": [],
+      "technocratic": false,
+      "url": "/governments/predoiu-acting-2025"
+    },
+    {
+      "slug": "bolojan-2025-present",
+      "name": "Bolojan",
+      "startsOn": "2025-06-23",
+      "endsOn": "2026-10-20",
+      "primeMinister": "Ilie Bolojan",
+      "governingPartyIds": [
+        "party-pnl",
+        "party-psd",
+        "party-udmr",
+        "party-usr"
+      ],
+      "supportPartyIds": [
+        "party-minoritati"
+      ],
+      "technocratic": false,
+      "investiture": {
+        "date": "2025-06-23",
+        "for": 301,
+        "against": 9
+      },
+      "url": "/governments/bolojan-2025-present"
+    },
+    {
+      "slug": "niculescu-2026-present",
+      "name": "Niculescu",
+      "startsOn": "2026-10-20",
+      "endsOn": null,
+      "primeMinister": "Luca-Alexandru Niculescu",
+      "governingPartyIds": [
+        "party-psd"
+      ],
+      "supportPartyIds": [],
+      "technocratic": true,
+      "investiture": {
+        "date": "2026-10-20",
+        "for": 280,
+        "against": 58
+      },
+      "url": "/governments/niculescu-2026-present"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Camera Deputaților",
+      "url": "https://www.cdep.ro"
+    },
+    {
+      "label": "Senatul",
+      "url": "https://www.senat.ro"
+    },
+    {
+      "label": "CumVoteaza: compoziția Parlamentului",
+      "url": "https://cumvoteaza.ncmihai.dev/ro/compozitii"
+    },
+    {
+      "label": "CumVoteaza: guvernele României",
+      "url": "https://cumvoteaza.ncmihai.dev/ro/governments"
+    },
+    {
+      "label": "Portalul legislativ (legislatie.just.ro)",
+      "url": "https://legislatie.just.ro"
+    },
+    {
+      "label": "Hotărârea Parlamentului nr. 33/2024",
+      "url": "https://legislatie.just.ro/Public/DetaliiDocument/292981"
+    },
+    {
+      "label": "Stenograma ședinței comune din 23.12.2024 (proces-verbal: 465 membri, 450 prezenți, 383 voturi valabile, 240 pentru, 143 contra)",
+      "url": "https://www.senat.ro/PAGINI/Stenograme/Stenograme_2024/Plen/24.12.23%20comuna.pdf"
+    },
+    {
+      "label": "Hotărârea Parlamentului nr. 25/2025",
+      "url": "https://legislatie.just.ro/Public/DetaliiDocument/299203"
+    },
+    {
+      "label": "Stenograma ședinței comune din 23.06.2025 (proces-verbal: 464 membri, 314 prezenți, 310 voturi, 0 anulate, 301 pentru, 9 contra)",
+      "url": "https://www.senat.ro/PAGINI/Stenograme/Stenograme_2025/Plen/25.06.23%20comuna.pdf"
+    },
+    {
+      "label": "Hotărârea Parlamentului nr. 4/2026",
+      "url": "https://legislatie.just.ro/Public/DetaliiDocument/315319"
+    },
+    {
+      "label": "Decretul nr. 794/2026",
+      "url": "https://legislatie.just.ro/Public/DetaliiDocument/315032"
+    },
+    {
+      "label": "Decretul nr. 818/2026 (numirea Guvernului)",
+      "url": "https://legislatie.just.ro/Public/DetaliiDocument/315320"
+    }
+  ]
+}

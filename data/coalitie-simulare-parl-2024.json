@@ -1,0 +1,202 @@
+{
+  "election": {
+    "id": "parl-2024",
+    "heldOn": "2024-12-01",
+    "legislatureLabel": "2024-2028"
+  },
+  "seatsTotal": {
+    "deputies": 331,
+    "senate": 134
+  },
+  "minoritySeats": 19,
+  "lists": [
+    {
+      "id": "party-psd",
+      "shortName": "PSD",
+      "name": "Partidul Social Democrat",
+      "color": "#d71920",
+      "allianceMembers": 1,
+      "share": 21.96,
+      "realSeats": {
+        "deputies": 86,
+        "senate": 36
+      }
+    },
+    {
+      "id": "party-aur",
+      "shortName": "AUR",
+      "name": "Alianța pentru Unirea Românilor",
+      "color": "#111827",
+      "allianceMembers": 1,
+      "share": 18.01,
+      "realSeats": {
+        "deputies": 63,
+        "senate": 28
+      }
+    },
+    {
+      "id": "party-pnl",
+      "shortName": "PNL",
+      "name": "Partidul Național Liberal",
+      "color": "#f2c230",
+      "allianceMembers": 1,
+      "share": 13.2,
+      "realSeats": {
+        "deputies": 49,
+        "senate": 22
+      }
+    },
+    {
+      "id": "party-usr",
+      "shortName": "USR",
+      "name": "Uniunea Salvați România",
+      "color": "#1d71b8",
+      "allianceMembers": 1,
+      "share": 12.4,
+      "realSeats": {
+        "deputies": 40,
+        "senate": 19
+      }
+    },
+    {
+      "id": "party-sos-ro",
+      "shortName": "SOS RO",
+      "name": "SOS România",
+      "color": "#7f1d1d",
+      "allianceMembers": 1,
+      "share": 7.36,
+      "realSeats": {
+        "deputies": 28,
+        "senate": 12
+      }
+    },
+    {
+      "id": "party-pot",
+      "shortName": "POT",
+      "name": "Partidul Oamenilor Tineri",
+      "color": "#9333ea",
+      "allianceMembers": 1,
+      "share": 6.46,
+      "realSeats": {
+        "deputies": 24,
+        "senate": 7
+      }
+    },
+    {
+      "id": "party-udmr",
+      "shortName": "UDMR",
+      "name": "Uniunea Democrată Maghiară din România",
+      "color": "#159447",
+      "allianceMembers": 1,
+      "share": 6.33,
+      "realSeats": {
+        "deputies": 22,
+        "senate": 10
+      }
+    },
+    {
+      "id": "list-sanatate-educatie-natura-sustenabilitate",
+      "shortName": "SĂNĂTATE EDUCAȚIE NATURĂ SUSTENABILITATE",
+      "name": "SĂNĂTATE EDUCAȚIE NATURĂ SUSTENABILITATE",
+      "color": null,
+      "allianceMembers": 1,
+      "share": 2.99,
+      "realSeats": {
+        "deputies": 0,
+        "senate": 0
+      }
+    },
+    {
+      "id": "list-forta-dreptei",
+      "shortName": "FORȚA DREPTEI",
+      "name": "FORȚA DREPTEI",
+      "color": null,
+      "allianceMembers": 1,
+      "share": 2.05,
+      "realSeats": {
+        "deputies": 0,
+        "senate": 0
+      }
+    },
+    {
+      "id": "list-partidul-social-democrat-unit",
+      "shortName": "PARTIDUL SOCIAL DEMOCRAT UNIT",
+      "name": "PARTIDUL SOCIAL DEMOCRAT UNIT",
+      "color": null,
+      "allianceMembers": 1,
+      "share": 1.92,
+      "realSeats": {
+        "deputies": 0,
+        "senate": 0
+      }
+    },
+    {
+      "id": "list-reinnoim-proiectul-european-al-romaniei",
+      "shortName": "REÎNNOIM PROIECTUL EUROPEAN AL ROMÂNIEI",
+      "name": "REÎNNOIM PROIECTUL EUROPEAN AL ROMÂNIEI",
+      "color": null,
+      "allianceMembers": 1,
+      "share": 1.24,
+      "realSeats": {
+        "deputies": 0,
+        "senate": 0
+      }
+    },
+    {
+      "id": "list-dreptate-si-respect-in-europa-pentru-toti",
+      "shortName": "DREPTATE ȘI RESPECT ÎN EUROPA PENTRU TOȚI",
+      "name": "DREPTATE ȘI RESPECT ÎN EUROPA PENTRU TOȚI",
+      "color": null,
+      "allianceMembers": 1,
+      "share": 1.16,
+      "realSeats": {
+        "deputies": 0,
+        "senate": 0
+      }
+    },
+    {
+      "id": "other",
+      "shortName": "Altele",
+      "name": "Alte liste",
+      "color": null,
+      "allianceMembers": 1,
+      "share": 4.92,
+      "realSeats": {
+        "deputies": 0,
+        "senate": 0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Alegerile parlamentare din 1 decembrie 2024: Date publice ale Autorității Electorale Permanente (prezenta.roaep.ro)",
+      "url": "https://prezenta.roaep.ro/parlamentare01122024/"
+    },
+    {
+      "label": "CumVoteaza: rezultatele alegerilor",
+      "url": "https://cumvoteaza.ncmihai.dev/ro/elections"
+    }
+  ],
+  "elections": [
+    {
+      "id": "parl-2024",
+      "heldOn": "2024-12-01",
+      "legislatureLabel": "2024-2028"
+    },
+    {
+      "id": "parl-2020",
+      "heldOn": "2020-12-06",
+      "legislatureLabel": "2020-2024"
+    },
+    {
+      "id": "parl-2016",
+      "heldOn": "2016-12-11",
+      "legislatureLabel": "2016-2020"
+    },
+    {
+      "id": "parl-2012",
+      "heldOn": "2012-12-09",
+      "legislatureLabel": "2012-2016"
+    }
+  ]
+}

@@ -452,3 +452,99 @@ describe("CoalitieIstoric: landmarks", () => {
     expect(screen.getByRole("region", { name: "Coaliția: istoric" })).toBeTruthy();
   });
 });
+
+/** The entries that stand for no party of their own carry the loader's Romanian name; the page's language must win. */
+const loaderNames = istoricFixture.parties.map((party) =>
+  party.kind === "party" ? party : { ...party, shortName: `${party.kind} (nume din date)` },
+);
+
+describe("CoalitieIstoric: labels of the unaffiliated and the minorities", () => {
+  it("shows them in Romanian from text.ts, not the loader's name", () => {
+    setup({ parties: loaderNames });
+    expect(chip(/^Neafiliați/)).toBeTruthy();
+    expect(chip(/^Minorități/)).toBeTruthy();
+    expect(screen.queryByText(/nume din date/)).toBeNull();
+  });
+
+  it("shows them in English", () => {
+    setup({ parties: loaderNames }, "en");
+    expect(chip(/^Unaffiliated/)).toBeTruthy();
+    expect(chip(/^Minorities/)).toBeTruthy();
+    expect(screen.queryByText(/nume din date/)).toBeNull();
+    expect(screen.queryByText(/Neafiliați/)).toBeNull();
+  });
+
+  it("uses the same words in the cabinet, the hemicycle label and the real governments", async () => {
+    const { user } = setup(
+      {
+        parties: loaderNames,
+        governments: [{ ...istoricFixture.governments[0]!, governingPartyIds: ["p1", "min"], supportPartyIds: ["nea"] }],
+      },
+      "en",
+    );
+    await user.click(chip(/^Unaffiliated/));
+    await user.click(chip(/^Minorities/));
+    expect(within(ministrySelect("Ministry One")).getAllByRole("option").map((o) => o.textContent)).toEqual([
+      "Unassigned",
+      "Minorities",
+      "Unaffiliated",
+    ]);
+    expect(screen.getByRole("img").getAttribute("aria-label")).toBe(
+      "Joint sitting, coalition seats: Minorities 17, Unaffiliated 7",
+    );
+    await user.click(screen.getByRole("button", { name: "Show what happened" }));
+    // 2022-06-15 sits inside the fictional government.
+    expect(screen.getByText("Governing parties: Unu, Minorities")).toBeTruthy();
+    expect(screen.getByText("Parliamentary support: Unaffiliated")).toBeTruthy();
+  });
+
+  it("keeps a real party's own short name in both languages", () => {
+    setup({ parties: loaderNames }, "en");
+    expect(chip(/^Unu/)).toBeTruthy();
+  });
+});
+
+describe("CoalitieIstoric: a date with no list of ministries", () => {
+  const noMinistries = { ministries: [] };
+
+  it("says so in one plain line instead of the cabinet table, in Romanian", async () => {
+    const { user } = setup(noMinistries);
+    await user.click(chip(/^Unu/));
+    expect(screen.getByText("Nu avem lista ministerelor pentru această dată.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Împarte automat" })).toBeNull();
+    expect(screen.queryByText("Ministere și mandate")).toBeNull();
+    expect(screen.queryByText(/din ministere/)).toBeNull();
+  });
+
+  it("says so in English", async () => {
+    const { user } = setup(noMinistries, "en");
+    await user.click(chip(/^Unu/));
+    expect(screen.getByText("We do not have the list of ministries for this date.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Share out automatically" })).toBeNull();
+  });
+
+  it("shows no such line while a list of ministries exists", async () => {
+    const { user } = setup();
+    await user.click(chip(/^Unu/));
+    expect(screen.queryByText("Nu avem lista ministerelor pentru această dată.")).toBeNull();
+  });
+
+  it("lets the player still pick the prime minister's party", async () => {
+    const { user } = setup({ ...noMinistries, technocratAllowed: true });
+    await pressUnuAndDoi(user);
+    const prime = screen.getByRole("combobox", { name: "Prim-ministrul vine din" }) as HTMLSelectElement;
+    expect(within(prime).getAllByRole("option").map((o) => o.textContent)).toEqual([
+      "Nealeasă",
+      "Unu",
+      "Doi",
+      "Tehnocrat",
+    ]);
+    await user.selectOptions(prime, "p2");
+    expect(prime.value).toBe("p2");
+  });
+
+  it("still says nothing about the cabinet before a party is picked", () => {
+    setup(noMinistries);
+    expect(screen.queryByText("Nu avem lista ministerelor pentru această dată.")).toBeNull();
+  });
+});

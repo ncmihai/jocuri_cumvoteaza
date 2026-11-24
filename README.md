@@ -1,0 +1,113 @@
+# jocuri-cumvoteaza
+
+[Română](#română) · [English](#english)
+
+## Română
+
+Mini-jocuri despre politica României, făcute pentru [cumvoteaza.ncmihai.dev](https://cumvoteaza.ncmihai.dev): date publice, mici, neutre și ușor de dat mai departe. Fiecare joc durează 1–3 minute și se termină trimițând înapoi la datele reale.
+
+Pachetul conține componente React, un stil comun („carton de joc de societate”, clase `jc-`) și datele-mostră cu care sunt încercate. Jocurile calculează, nu dau note: niciun partid nu apare favorizat sau luat în râs, nu există scor, stele sau „răspuns corect” la o politică. Regulile sunt în [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Ce e în 0.1.0
+
+- **Coaliția**, cu două moduri:
+  - **Istoric**: alegi o legislatură și o zi, pui partidele în coaliție după mandatele reale, vezi dacă strâng majoritatea la învestire (ședința comună), împarți ministerele și apoi vezi ce s-a întâmplat în realitate.
+  - **Simulare**: pornești de la alegerile din 2012–2024, muți procentele listelor, vezi mandatele recalculate (aproximare, cu metoda D'Hondt) și dai fiecărei liste un rol (coaliție, sprijin, opoziție), cu export JPG.
+
+### Încercare locală
+
+```sh
+npm install
+npm run playground
+```
+
+`npm run playground` pornește un server Vite (de obicei pe `http://localhost:5173`) care rulează jocurile pe mostrele din `data/`, cu comutator RO/EN. Mostrele sunt puține: două legislaturi (2020–2024 și 2024–2028, câte o zi fiecare) și alegerile din 2024. Locul de probă este doar pentru dezvoltare: nu face parte din pachet.
+
+Alte comenzi: `npm test`, `npm run typecheck`, `npm run build` (scrie `dist/`).
+
+### Cum îl folosește site-ul
+
+Site-ul cumvoteaza fixează o versiune a pachetului și îi dă datele din propriile încărcătoare (aceleași fișiere ca mostrele, în format `CoalitionHistoryData` și `CoalitionSimData`). Pachetul nu cere nimic de la rețea sau din baza de date.
+
+```tsx
+import { Coalitie } from "jocuri-cumvoteaza";
+import "jocuri-cumvoteaza/styles.css";
+
+<Coalitie
+  mode={mode} // "istoric" | "simulare"
+  history={history} // CoalitionHistoryData
+  sim={sim} // CoalitionSimData
+  locale="ro" // "ro" | "en"
+  today="2026-11-24" // ziua de azi, dată de pagină
+  onPick={(legislatureId, date) => {}}
+  onPickElection={(electionId) => {}}
+  onMode={(mode) => {}}
+/>;
+```
+
+Pagina decide ce se întâmplă la `onPick`, `onPickElection` și `onMode` (un link, un parametru în adresă); componentele doar cer schimbarea. Registrul `GAMES` listează jocurile cu titlu, descriere și durată în ambele limbi.
+
+### Date
+
+Folderul [`data/`](data/) are mostre mici și reale, cu sursele în [`data/SOURCES.md`](data/SOURCES.md). Mostre mici; setul complet e pe cumvoteaza.ncmihai.dev.
+
+### Contribuții și licență
+
+Vrei să adaugi un joc sau să corectezi unul? Citește [CONTRIBUTING.md](CONTRIBUTING.md). Schimbările se notează în [CHANGELOG.md](CHANGELOG.md).
+
+Codul este sub licență MIT ([LICENSE](LICENSE)). Fișierele din `data/` păstrează condițiile surselor lor, scrise în `data/SOURCES.md`.
+
+## English
+
+Mini-games about Romanian politics, made for [cumvoteaza.ncmihai.dev](https://cumvoteaza.ncmihai.dev): small, neutral, shareable games on public data. Each game takes 1–3 minutes and ends by pointing back to the real data.
+
+The package holds React components, a shared look (a "cardboard board game", `jc-` classes) and the sample data they are tried on. The games compute, they do not grade: no party looks favoured or mocked, and there is no score, no stars and no "right answer" about policy. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### What is in 0.1.0
+
+- **The coalition** (Coaliția), in two modes:
+  - **History** (Istoric): pick a legislature and a day, put parties into a coalition by their real seats, see whether it reaches a majority at the investiture (the joint sitting), share out the ministries, then see what really happened.
+  - **Simulation** (Simulare): start from the elections of 2012–2024, move the lists' shares, see the seats recalculated (an approximation, with the D'Hondt method) and give each list a role (coalition, support, opposition); you can save a JPG.
+
+### Try it locally
+
+```sh
+npm install
+npm run playground
+```
+
+`npm run playground` starts a Vite server (usually at `http://localhost:5173`) that runs the games on the samples in `data/`, with an RO/EN switch. The samples are few: two legislatures (2020–2024 and 2024–2028, one day each) and the 2024 election. The playground is for development only: it is not part of the package.
+
+Other commands: `npm test`, `npm run typecheck`, `npm run build` (writes `dist/`).
+
+### How the site uses it
+
+The cumvoteaza site pins one version of the package and feeds it data from its own loaders (the same shape as the samples: `CoalitionHistoryData` and `CoalitionSimData`). The package asks nothing of the network or a database.
+
+```tsx
+import { Coalitie } from "jocuri-cumvoteaza";
+import "jocuri-cumvoteaza/styles.css";
+
+<Coalitie
+  mode={mode} // "istoric" | "simulare"
+  history={history} // CoalitionHistoryData
+  sim={sim} // CoalitionSimData
+  locale="en" // "ro" | "en"
+  today="2026-11-24" // today's date, given by the page
+  onPick={(legislatureId, date) => {}}
+  onPickElection={(electionId) => {}}
+  onMode={(mode) => {}}
+/>;
+```
+
+The page decides what `onPick`, `onPickElection` and `onMode` do (a link, a query parameter); the components only ask for the change. The `GAMES` registry lists the games with a title, a blurb and a duration in both languages.
+
+### Data
+
+The [`data/`](data/) folder holds small, real samples, with their sources in [`data/SOURCES.md`](data/SOURCES.md). Mostre mici; setul complet e pe cumvoteaza.ncmihai.dev (small samples; the full set is on cumvoteaza.ncmihai.dev).
+
+### Contributing and licence
+
+Want to add a game or fix one? Read [CONTRIBUTING.md](CONTRIBUTING.md). Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+
+The code is under the MIT licence ([LICENSE](LICENSE)). The files in `data/` keep the terms of their sources, written in `data/SOURCES.md`.

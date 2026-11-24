@@ -75,7 +75,8 @@ function SimulareGame({ data, locale, onPickElection }: CoalitieSimulareProps) {
   const names: Record<string, string> = { [MINORITIES_ID]: t(T.simMinorities) };
   const colors: Record<string, string | null> = {};
   for (const list of data.lists) {
-    names[list.id] = list.shortName;
+    // The rest-of-the-lists entry is named by its id in the page's language, never by the loader's Romanian name.
+    names[list.id] = list.id === OTHER_ID ? t(T.simOtherLists) : list.shortName;
     colors[list.id] = list.color;
   }
   state.added.forEach((id, i) => {

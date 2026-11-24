@@ -39,6 +39,8 @@ export const T = {
     ro: "Ședința comună, mandatele coaliției",
     en: "Joint sitting, coalition seats",
   },
+  partyUnaffiliated: { ro: "Neafiliați", en: "Unaffiliated" },
+  partyMinorities: { ro: "Minorități", en: "Minorities" },
   nothingPicked: { ro: "Nu ai ales încă niciun partid.", en: "You have not picked any party yet." },
   onlySupporters: {
     ro: "Niciun partid în coaliție, doar susținători.",
@@ -88,6 +90,10 @@ export const T = {
     ro: "Neatribuite: {n} din {total} ministere.",
     en: "Unassigned: {n} of {total} ministries.",
   },
+  noMinistries: {
+    ro: "Nu avem lista ministerelor pentru această dată.",
+    en: "We do not have the list of ministries for this date.",
+  },
   primeMinisterLabel: { ro: "Prim-ministrul vine din", en: "The prime minister comes from" },
   primeMinisterNone: { ro: "Nealeasă", en: "Not picked" },
 
@@ -136,6 +142,7 @@ export const T = {
   roleSupport: { ro: "Sprijin", en: "Support" },
   roleOpposition: { ro: "Opoziție", en: "Opposition" },
   simMinorities: { ro: "Minoritățile naționale", en: "National minorities" },
+  simOtherLists: { ro: "Altele", en: "Other lists" },
   simMinoritiesSeats: {
     ro: "{n} mandate de deputat, nu se schimbă",
     en: "{n} deputy seats, these do not change",

@@ -64,6 +64,9 @@ export function CoalitieIstoric(props: CoalitieIstoricProps) {
 
 function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
   const t = (text: Text) => text[locale];
+  // The entries that stand for no party of their own are named by id/kind in the page's language, never by the loader's Romanian name.
+  const labelOf = (party: SeatParty): string =>
+    party.kind === "unaffiliated" ? t(T.partyUnaffiliated) : party.kind === "minorities" ? t(T.partyMinorities) : party.shortName;
   const uid = useId();
   const [picked, setPicked] = useState<string[]>([]);
   const [owners, setOwners] = useState<Record<string, string>>({});
@@ -127,7 +130,7 @@ function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
       jointSeats,
     );
     const missing = wanted.size - known.length;
-    const names = known.map((party) => party.shortName).join(", ");
+    const names = known.map(labelOf).join(", ");
     return missing > 0 ? [names, fill(t(T.moreParties), { n: missing })].filter(Boolean).join(" ") : names;
   };
 
@@ -230,7 +233,7 @@ function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
                       style={{ background: partyColor(party.color) }}
                       aria-hidden="true"
                     />
-                    <span className="jc-chip-name">{party.shortName}</span>
+                    <span className="jc-chip-name">{labelOf(party)}</span>
                     <span className="jc-chip-seats" aria-hidden="true">
                       {party.deputies} + {party.senators}
                     </span>
@@ -246,7 +249,7 @@ function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
                 total={total}
                 seats={coalition.map((party) => ({
                   color: partyColor(party.color),
-                  label: party.shortName,
+                  label: labelOf(party),
                   count: jointSeats(party),
                 }))}
               />
@@ -286,63 +289,69 @@ function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
 
             {coalition.length > 0 ? (
               <Box as="div" title={t(T.cabinetTitle)} headingLevel={3}>
-                <div className="jc-row">
-                  <button type="button" className="jc-button" onClick={shareOut}>
-                    {t(T.autoAssign)}
-                  </button>
-                  <span className="jc-muted">{t(T.autoAssignNote)}</span>
-                </div>
-
-                <div className="jc-grid">
-                  {data.ministries.map((ministry) => (
-                    <div key={ministry.id} className="jc-fieldgroup">
-                      <label className="jc-label" htmlFor={`${uid}-ministry-${ministry.id}`}>
-                        {t(ministry.name)}
-                      </label>
-                      <select
-                        id={`${uid}-ministry-${ministry.id}`}
-                        className="jc-field"
-                        value={ownerOf(ministry.id)}
-                        onChange={(event) =>
-                          setOwners((current) => ({ ...current, [ministry.id]: event.target.value }))
-                        }
-                      >
-                        <option value="">{t(T.unassigned)}</option>
-                        {coalition.map((party) => (
-                          <option key={party.id} value={party.id}>
-                            {party.shortName}
-                          </option>
-                        ))}
-                        {data.technocratAllowed ? <option value={TECHNOCRAT}>{t(T.technocrat)}</option> : null}
-                      </select>
+                {ministryCount > 0 ? (
+                  <>
+                    <div className="jc-row">
+                      <button type="button" className="jc-button" onClick={shareOut}>
+                        {t(T.autoAssign)}
+                      </button>
+                      <span className="jc-muted">{t(T.autoAssignNote)}</span>
                     </div>
-                  ))}
-                </div>
 
-                <h4 className="jc-heading jc-subheading">{t(T.readoutTitle)}</h4>
-                <ul className="jc-list">
-                  {coalition.map((party) => (
-                    <li key={party.id} className="jc-item">
-                      {fill(t(T.readoutParty), {
-                        name: party.shortName,
-                        x: percent(ministriesBy[party.id] ?? 0, ministryCount),
-                        y: percent(jointSeats(party), investiture.coalition),
-                      })}
-                    </li>
-                  ))}
-                  {ministriesBy[TECHNOCRAT] ? (
-                    <li className="jc-item">
-                      {fill(t(T.readoutTechnocrats), {
-                        x: percent(ministriesBy[TECHNOCRAT], ministryCount),
-                      })}
-                    </li>
-                  ) : null}
-                  {unassigned > 0 ? (
-                    <li className="jc-item">
-                      {fill(t(T.readoutUnassigned), { n: unassigned, total: ministryCount })}
-                    </li>
-                  ) : null}
-                </ul>
+                    <div className="jc-grid">
+                      {data.ministries.map((ministry) => (
+                        <div key={ministry.id} className="jc-fieldgroup">
+                          <label className="jc-label" htmlFor={`${uid}-ministry-${ministry.id}`}>
+                            {t(ministry.name)}
+                          </label>
+                          <select
+                            id={`${uid}-ministry-${ministry.id}`}
+                            className="jc-field"
+                            value={ownerOf(ministry.id)}
+                            onChange={(event) =>
+                              setOwners((current) => ({ ...current, [ministry.id]: event.target.value }))
+                            }
+                          >
+                            <option value="">{t(T.unassigned)}</option>
+                            {coalition.map((party) => (
+                              <option key={party.id} value={party.id}>
+                                {labelOf(party)}
+                              </option>
+                            ))}
+                            {data.technocratAllowed ? <option value={TECHNOCRAT}>{t(T.technocrat)}</option> : null}
+                          </select>
+                        </div>
+                      ))}
+                    </div>
+
+                    <h4 className="jc-heading jc-subheading">{t(T.readoutTitle)}</h4>
+                    <ul className="jc-list">
+                      {coalition.map((party) => (
+                        <li key={party.id} className="jc-item">
+                          {fill(t(T.readoutParty), {
+                            name: labelOf(party),
+                            x: percent(ministriesBy[party.id] ?? 0, ministryCount),
+                            y: percent(jointSeats(party), investiture.coalition),
+                          })}
+                        </li>
+                      ))}
+                      {ministriesBy[TECHNOCRAT] ? (
+                        <li className="jc-item">
+                          {fill(t(T.readoutTechnocrats), {
+                            x: percent(ministriesBy[TECHNOCRAT], ministryCount),
+                          })}
+                        </li>
+                      ) : null}
+                      {unassigned > 0 ? (
+                        <li className="jc-item">
+                          {fill(t(T.readoutUnassigned), { n: unassigned, total: ministryCount })}
+                        </li>
+                      ) : null}
+                    </ul>
+                  </>
+                ) : (
+                  <p className="jc-status">{t(T.noMinistries)}</p>
+                )}
 
                 <div className="jc-fieldgroup jc-prime">
                   <label className="jc-label" htmlFor={`${uid}-prime`}>
@@ -357,7 +366,7 @@ function IstoricGame({ data, locale, today, onPick }: CoalitieIstoricProps) {
                     <option value="">{t(T.primeMinisterNone)}</option>
                     {coalition.map((party) => (
                       <option key={party.id} value={party.id}>
-                        {party.shortName}
+                        {labelOf(party)}
                       </option>
                     ))}
                     {data.technocratAllowed ? <option value={TECHNOCRAT}>{t(T.technocrat)}</option> : null}

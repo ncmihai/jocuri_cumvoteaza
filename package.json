@@ -25,7 +25,7 @@
   "scripts": {
     "build": "tsup && cp src/kit/kit.css dist/styles.css",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p playground/tsconfig.json",
     "prepare": "npm run build",
     "playground": "vite playground"
   },
