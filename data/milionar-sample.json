@@ -1,0 +1,1433 @@
+{
+  "presidents": [
+    {
+      "id": "pres-ion-iliescu-1992-02-03-0",
+      "name": "Ion Iliescu",
+      "slug": "ion-iliescu",
+      "interim": false,
+      "startsOn": "1992-02-03",
+      "endsOn": "1996-11-28",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/ion-iliescu"
+    },
+    {
+      "id": "pres-emil-constantinescu-1996-12-02-1",
+      "name": "Emil Constantinescu",
+      "slug": "emil-constantinescu",
+      "interim": false,
+      "startsOn": "1996-12-02",
+      "endsOn": "2000-12-14",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/emil-constantinescu"
+    },
+    {
+      "id": "pres-ion-iliescu-2000-12-20-2",
+      "name": "Ion Iliescu",
+      "slug": "ion-iliescu",
+      "interim": false,
+      "startsOn": "2000-12-20",
+      "endsOn": "2004-12-17",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/ion-iliescu"
+    },
+    {
+      "id": "pres-traian-basescu-2004-12-21-3",
+      "name": "Traian Băsescu",
+      "slug": "traian-basescu",
+      "interim": false,
+      "startsOn": "2004-12-21",
+      "endsOn": "2007-04-18",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/traian-basescu"
+    },
+    {
+      "id": "pres-nicolae-vacaroiu-2007-04-23-4",
+      "name": "Nicolae Văcăroiu",
+      "slug": "nicolae-vacaroiu",
+      "interim": true,
+      "startsOn": "2007-04-23",
+      "endsOn": "2007-05-22",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/nicolae-vacaroiu"
+    },
+    {
+      "id": "pres-traian-basescu-2007-05-31-5",
+      "name": "Traian Băsescu",
+      "slug": "traian-basescu",
+      "interim": false,
+      "startsOn": "2007-05-31",
+      "endsOn": "2012-07-06",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/traian-basescu"
+    },
+    {
+      "id": "pres-george-crin-laurentiu-antonescu-2012-07-25-6",
+      "name": "George-Crin Laurențiu Antonescu",
+      "slug": "george-crin-laurentiu-antonescu",
+      "interim": true,
+      "startsOn": "2012-07-25",
+      "endsOn": "2012-08-27",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/george-crin-laurentiu-antonescu"
+    },
+    {
+      "id": "pres-traian-basescu-2012-08-28-7",
+      "name": "Traian Băsescu",
+      "slug": "traian-basescu",
+      "interim": false,
+      "startsOn": "2012-08-28",
+      "endsOn": "2014-12-16",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/traian-basescu"
+    },
+    {
+      "id": "pres-klaus-werner-iohannis-2014-12-22-8",
+      "name": "Klaus-Werner Iohannis",
+      "slug": "klaus-werner-iohannis",
+      "interim": false,
+      "startsOn": "2014-12-22",
+      "endsOn": "2025-02-11",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/klaus-werner-iohannis"
+    },
+    {
+      "id": "pres-ilie-gavril-bolojan-2025-02-12-9",
+      "name": "Ilie-Gavril Bolojan",
+      "slug": "ilie-gavril-bolojan",
+      "interim": true,
+      "startsOn": "2025-02-12",
+      "endsOn": "2025-05-26",
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/ilie-gavril-bolojan"
+    },
+    {
+      "id": "pres-nicusor-daniel-dan-2025-05-29-10",
+      "name": "Nicușor-Daniel Dan",
+      "slug": "nicusor-daniel-dan",
+      "interim": false,
+      "startsOn": "2025-05-29",
+      "endsOn": "2026-12-11",
+      "current": true,
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents/nicusor-daniel-dan"
+    }
+  ],
+  "governments": [
+    {
+      "id": "government-cfsn-provisional-1989",
+      "slug": "cfsn-provisional-1989",
+      "name": "CFSN provizoriu",
+      "primeMinister": "Consiliul Frontului Salvării Naționale",
+      "acting": true,
+      "startsOn": "1989-12-22",
+      "endsOn": "1989-12-26",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/cfsn-provisional-1989"
+    },
+    {
+      "id": "government-roman-i-1989-1990",
+      "slug": "roman-i-1989-1990",
+      "name": "Roman I",
+      "primeMinister": "Petre Roman",
+      "acting": false,
+      "startsOn": "1989-12-26",
+      "endsOn": "1990-06-28",
+      "parties": [
+        "FSN"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/roman-i-1989-1990"
+    },
+    {
+      "id": "government-roman-ii-iii-1990-1991",
+      "slug": "roman-ii-iii-1990-1991",
+      "name": "Roman II-III",
+      "primeMinister": "Petre Roman",
+      "acting": false,
+      "startsOn": "1990-06-28",
+      "endsOn": "1991-10-16",
+      "parties": [
+        "FSN"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/roman-ii-iii-1990-1991"
+    },
+    {
+      "id": "government-stolojan-1991-1992",
+      "slug": "stolojan-1991-1992",
+      "name": "Stolojan",
+      "primeMinister": "Theodor Dumitru Stolojan",
+      "acting": false,
+      "startsOn": "1991-10-16",
+      "endsOn": "1992-11-19",
+      "parties": [
+        "FSN",
+        "MER",
+        "PDAR",
+        "PNL"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/stolojan-1991-1992"
+    },
+    {
+      "id": "government-vacaroiu-1992-1996",
+      "slug": "vacaroiu-1992-1996",
+      "name": "Văcăroiu",
+      "primeMinister": "Nicolae Văcăroiu",
+      "acting": false,
+      "startsOn": "1992-11-19",
+      "endsOn": "1996-12-11",
+      "parties": [
+        "PDSR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/vacaroiu-1992-1996"
+    },
+    {
+      "id": "government-ciorbea-1996-1998",
+      "slug": "ciorbea-1996-1998",
+      "name": "Ciorbea",
+      "primeMinister": "Victor Ciorbea",
+      "acting": false,
+      "startsOn": "1996-12-12",
+      "endsOn": "1998-03-30",
+      "parties": [
+        "PD",
+        "PNL",
+        "PNȚCD",
+        "PSDR",
+        "UDMR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ciorbea-1996-1998"
+    },
+    {
+      "id": "government-dejeu-acting-1998",
+      "slug": "dejeu-acting-1998",
+      "name": "Dejeu interimar",
+      "primeMinister": "Gavril Dejeu",
+      "acting": true,
+      "startsOn": "1998-03-30",
+      "endsOn": "1998-04-17",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/dejeu-acting-1998"
+    },
+    {
+      "id": "government-vasile-1998-1999",
+      "slug": "vasile-1998-1999",
+      "name": "Vasile",
+      "primeMinister": "Radu Vasile",
+      "acting": false,
+      "startsOn": "1998-04-17",
+      "endsOn": "1999-12-13",
+      "parties": [
+        "PD",
+        "PNL",
+        "PNȚCD",
+        "PSDR",
+        "UDMR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/vasile-1998-1999"
+    },
+    {
+      "id": "government-athanasiu-acting-1999",
+      "slug": "athanasiu-acting-1999",
+      "name": "Athanasiu interimar",
+      "primeMinister": "Alexandru Athanasiu",
+      "acting": true,
+      "startsOn": "1999-12-13",
+      "endsOn": "1999-12-22",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/athanasiu-acting-1999"
+    },
+    {
+      "id": "government-isarescu-1999-2000",
+      "slug": "isarescu-1999-2000",
+      "name": "Isărescu",
+      "primeMinister": "Mugur Isărescu",
+      "acting": false,
+      "startsOn": "1999-12-22",
+      "endsOn": "2000-12-28",
+      "parties": [
+        "PD",
+        "PNL",
+        "PNȚCD",
+        "PSDR",
+        "UDMR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/isarescu-1999-2000"
+    },
+    {
+      "id": "government-nastase-2000-2004",
+      "slug": "nastase-2000-2004",
+      "name": "Năstase",
+      "primeMinister": "Adrian Năstase",
+      "acting": false,
+      "startsOn": "2000-12-28",
+      "endsOn": "2004-12-21",
+      "parties": [
+        "PDSR",
+        "PSD",
+        "PUR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/nastase-2000-2004"
+    },
+    {
+      "id": "government-bejinariu-acting-2004",
+      "slug": "bejinariu-acting-2004",
+      "name": "Bejinariu interimar",
+      "primeMinister": "Eugen Bejinariu",
+      "acting": true,
+      "startsOn": "2004-12-21",
+      "endsOn": "2004-12-28",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/bejinariu-acting-2004"
+    },
+    {
+      "id": "government-tariceanu-2004-2008",
+      "slug": "tariceanu-2004-2008",
+      "name": "Tăriceanu I-II",
+      "primeMinister": "Călin Constantin Anton Popescu-Tăriceanu",
+      "acting": false,
+      "startsOn": "2004-12-29",
+      "endsOn": "2008-12-22",
+      "parties": [
+        "PC",
+        "PD",
+        "PNL",
+        "PUR",
+        "UDMR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/tariceanu-2004-2008"
+    },
+    {
+      "id": "government-boc-2008-2012",
+      "slug": "boc-2008-2012",
+      "name": "Boc I-II",
+      "primeMinister": "Emil Boc",
+      "acting": false,
+      "startsOn": "2008-12-22",
+      "endsOn": "2012-02-06",
+      "parties": [
+        "PDL",
+        "PSD",
+        "UDMR",
+        "UNPR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/boc-2008-2012"
+    },
+    {
+      "id": "government-predoiu-acting-2012",
+      "slug": "predoiu-acting-2012",
+      "name": "Predoiu interimar",
+      "primeMinister": "Marian-Cătălin Predoiu",
+      "acting": true,
+      "startsOn": "2012-02-06",
+      "endsOn": "2012-02-09",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/predoiu-acting-2012"
+    },
+    {
+      "id": "government-ungureanu-2012",
+      "slug": "ungureanu-2012",
+      "name": "Ungureanu",
+      "primeMinister": "Mihai Răzvan Ungureanu",
+      "acting": false,
+      "startsOn": "2012-02-09",
+      "endsOn": "2012-05-07",
+      "parties": [
+        "PDL",
+        "UDMR",
+        "UNPR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ungureanu-2012"
+    },
+    {
+      "id": "government-ponta-i-2012",
+      "slug": "ponta-i-2012",
+      "name": "Ponta I",
+      "primeMinister": "Victor-Viorel Ponta",
+      "acting": false,
+      "startsOn": "2012-05-07",
+      "endsOn": "2012-12-21",
+      "parties": [
+        "PC",
+        "PNL",
+        "PSD"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ponta-i-2012"
+    },
+    {
+      "id": "government-ponta-ii-2012-2014",
+      "slug": "ponta-ii-2012-2014",
+      "name": "Ponta II",
+      "primeMinister": "Victor-Viorel Ponta",
+      "acting": false,
+      "startsOn": "2012-12-21",
+      "endsOn": "2014-03-05",
+      "parties": [
+        "PC",
+        "PNL",
+        "PSD",
+        "UNPR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ponta-ii-2012-2014"
+    },
+    {
+      "id": "government-ponta-iii-2014",
+      "slug": "ponta-iii-2014",
+      "name": "Ponta III",
+      "primeMinister": "Victor-Viorel Ponta",
+      "acting": false,
+      "startsOn": "2014-03-05",
+      "endsOn": "2014-12-17",
+      "parties": [
+        "PC",
+        "PNL",
+        "PSD",
+        "UDMR",
+        "UNPR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ponta-iii-2014"
+    },
+    {
+      "id": "government-ponta-iv-2014-2015",
+      "slug": "ponta-iv-2014-2015",
+      "name": "Ponta IV",
+      "primeMinister": "Victor-Viorel Ponta",
+      "acting": false,
+      "startsOn": "2014-12-17",
+      "endsOn": "2015-11-05",
+      "parties": [
+        "ALDE",
+        "PSD",
+        "UNPR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ponta-iv-2014-2015"
+    },
+    {
+      "id": "government-cimpeanu-acting-2015",
+      "slug": "cimpeanu-acting-2015",
+      "name": "Cîmpeanu interimar",
+      "primeMinister": "Sorin-Mihai Cîmpeanu",
+      "acting": true,
+      "startsOn": "2015-11-05",
+      "endsOn": "2015-11-17",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/cimpeanu-acting-2015"
+    },
+    {
+      "id": "government-ciolos-2015-2017",
+      "slug": "ciolos-2015-2017",
+      "name": "Cioloș",
+      "primeMinister": "Dacian Cioloș",
+      "acting": false,
+      "startsOn": "2015-11-17",
+      "endsOn": "2017-01-04",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ciolos-2015-2017"
+    },
+    {
+      "id": "government-grindeanu-2017",
+      "slug": "grindeanu-2017",
+      "name": "Grindeanu",
+      "primeMinister": "Sorin-Mihai Grindeanu",
+      "acting": false,
+      "startsOn": "2017-01-04",
+      "endsOn": "2017-06-29",
+      "parties": [
+        "ALDE",
+        "PSD"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/grindeanu-2017"
+    },
+    {
+      "id": "government-tudose-2017-2018",
+      "slug": "tudose-2017-2018",
+      "name": "Tudose",
+      "primeMinister": "Mihai Tudose",
+      "acting": false,
+      "startsOn": "2017-06-29",
+      "endsOn": "2018-01-16",
+      "parties": [
+        "ALDE",
+        "PSD"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/tudose-2017-2018"
+    },
+    {
+      "id": "government-fifor-acting-2018",
+      "slug": "fifor-acting-2018",
+      "name": "Fifor interimar",
+      "primeMinister": "Mihai-Viorel Fifor",
+      "acting": true,
+      "startsOn": "2018-01-16",
+      "endsOn": "2018-01-29",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/fifor-acting-2018"
+    },
+    {
+      "id": "government-dancila-2018-2019",
+      "slug": "dancila-2018-2019",
+      "name": "Dăncilă",
+      "primeMinister": "Viorica Dăncilă",
+      "acting": false,
+      "startsOn": "2018-01-29",
+      "endsOn": "2019-11-04",
+      "parties": [
+        "ALDE",
+        "PSD"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/dancila-2018-2019"
+    },
+    {
+      "id": "government-orban-2019-2020",
+      "slug": "orban-2019-2020",
+      "name": "Orban I-II",
+      "primeMinister": "Ludovic Orban",
+      "acting": false,
+      "startsOn": "2019-11-04",
+      "endsOn": "2020-12-07",
+      "parties": [
+        "PNL"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/orban-2019-2020"
+    },
+    {
+      "id": "government-ciuca-acting-2020",
+      "slug": "ciuca-acting-2020",
+      "name": "Ciucă interimar",
+      "primeMinister": "Nicolae-Ionel Ciucă",
+      "acting": true,
+      "startsOn": "2020-12-07",
+      "endsOn": "2020-12-23",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ciuca-acting-2020"
+    },
+    {
+      "id": "government-citu-2020-2021",
+      "slug": "citu-2020-2021",
+      "name": "Cîțu",
+      "primeMinister": "Florin-Vasile Cîțu",
+      "acting": false,
+      "startsOn": "2020-12-23",
+      "endsOn": "2021-11-25",
+      "parties": [
+        "PLUS",
+        "PNL",
+        "UDMR",
+        "USR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/citu-2020-2021"
+    },
+    {
+      "id": "government-ciuca-2021-2023",
+      "slug": "ciuca-2021-2023",
+      "name": "Ciucă",
+      "primeMinister": "Nicolae-Ionel Ciucă",
+      "acting": false,
+      "startsOn": "2021-11-25",
+      "endsOn": "2023-06-12",
+      "parties": [
+        "PNL",
+        "PSD",
+        "UDMR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ciuca-2021-2023"
+    },
+    {
+      "id": "government-predoiu-acting-2023",
+      "slug": "predoiu-acting-2023",
+      "name": "Predoiu interimar",
+      "primeMinister": "Marian-Cătălin Predoiu",
+      "acting": true,
+      "startsOn": "2023-06-12",
+      "endsOn": "2023-06-15",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/predoiu-acting-2023"
+    },
+    {
+      "id": "government-ciolacu-i-2023-2024",
+      "slug": "ciolacu-i-2023-2024",
+      "name": "Ciolacu I",
+      "primeMinister": "Ion-Marcel Ciolacu",
+      "acting": false,
+      "startsOn": "2023-06-15",
+      "endsOn": "2024-12-23",
+      "parties": [
+        "PNL",
+        "PSD"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ciolacu-i-2023-2024"
+    },
+    {
+      "id": "government-ciolacu-ii-2024-2025",
+      "slug": "ciolacu-ii-2024-2025",
+      "name": "Ciolacu II",
+      "primeMinister": "Ion-Marcel Ciolacu",
+      "acting": false,
+      "startsOn": "2024-12-23",
+      "endsOn": "2025-05-06",
+      "parties": [
+        "PNL",
+        "PSD",
+        "UDMR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/ciolacu-ii-2024-2025"
+    },
+    {
+      "id": "government-predoiu-acting-2025",
+      "slug": "predoiu-acting-2025",
+      "name": "Predoiu interimar",
+      "primeMinister": "Marian-Cătălin Predoiu",
+      "acting": true,
+      "startsOn": "2025-05-06",
+      "endsOn": "2025-06-23",
+      "parties": [],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/predoiu-acting-2025"
+    },
+    {
+      "id": "government-bolojan-2025-present",
+      "slug": "bolojan-2025-present",
+      "name": "Bolojan",
+      "primeMinister": "Ilie Bolojan",
+      "acting": false,
+      "startsOn": "2025-06-23",
+      "endsOn": "2026-10-20",
+      "parties": [
+        "PNL",
+        "PSD",
+        "UDMR",
+        "USR"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/bolojan-2025-present"
+    },
+    {
+      "id": "government-niculescu-2026-present",
+      "slug": "niculescu-2026-present",
+      "name": "Niculescu",
+      "primeMinister": "Luca-Alexandru Niculescu",
+      "acting": false,
+      "startsOn": "2026-10-20",
+      "endsOn": null,
+      "parties": [
+        "PSD"
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/governments/niculescu-2026-present"
+    }
+  ],
+  "motions": [],
+  "presidentialElections": [
+    {
+      "id": "pres-2009-r2",
+      "year": 2009,
+      "heldOn": "2009-12-06",
+      "firstPlace": "Traian Basescu",
+      "firstShare": 50.33,
+      "runnerUp": "Mircea-Dan Geoana",
+      "runnerUpShare": 49.67,
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/elections/map?election=pres-2009-r2&metric=winner"
+    },
+    {
+      "id": "pres-2014-r2",
+      "year": 2014,
+      "heldOn": "2014-11-16",
+      "firstPlace": "Klaus-Werner Iohannis",
+      "firstShare": 54.43,
+      "runnerUp": "Victor-Viorel Ponta",
+      "runnerUpShare": 45.57,
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/elections/map?election=pres-2014-r2&metric=winner"
+    },
+    {
+      "id": "pres-2019-r2",
+      "year": 2019,
+      "heldOn": "2019-11-24",
+      "firstPlace": "Klaus-Werner Iohannis",
+      "firstShare": 66.09,
+      "runnerUp": "Vasilica-Viorica Dăncilă",
+      "runnerUpShare": 33.91,
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/elections/map?election=pres-2019-r2&metric=winner"
+    },
+    {
+      "id": "pres-2025-r2",
+      "year": 2025,
+      "heldOn": "2025-05-18",
+      "firstPlace": "Nicușor-Daniel Dan",
+      "firstShare": 53.6,
+      "runnerUp": "George-Nicolae Simion",
+      "runnerUpShare": 46.4,
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/elections/map?election=pres-2025-r2&metric=winner"
+    }
+  ],
+  "parliamentaryElections": [
+    {
+      "id": "parl-2012",
+      "year": 2012,
+      "heldOn": "2012-12-09",
+      "topLists": [
+        {
+          "shortName": "UNIUNEA SOCIAL LIBERALĂ",
+          "share": 58.73
+        },
+        {
+          "shortName": "ALIANȚA ROMÂNIA DREAPTĂ",
+          "share": 16.54
+        },
+        {
+          "shortName": "PP-DD",
+          "share": 14.02
+        },
+        {
+          "shortName": "UDMR",
+          "share": 5.15
+        },
+        {
+          "shortName": "PRM",
+          "share": 1.25
+        },
+        {
+          "shortName": "PER",
+          "share": 0.79
+        },
+        {
+          "shortName": "ERDÉLYI MAGYAR NÉPPÁRT - PARTIDUL POPULAR MAGHIAR DIN TRANSILVANIA",
+          "share": 0.65
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/elections?election=parl-2012"
+    },
+    {
+      "id": "parl-2016",
+      "year": 2016,
+      "heldOn": "2016-12-11",
+      "topLists": [
+        {
+          "shortName": "PSD",
+          "share": 45.98
+        },
+        {
+          "shortName": "PNL",
+          "share": 20.26
+        },
+        {
+          "shortName": "USR",
+          "share": 8.97
+        },
+        {
+          "shortName": "UDMR",
+          "share": 6.25
+        },
+        {
+          "shortName": "ALDE",
+          "share": 5.69
+        },
+        {
+          "shortName": "PMP",
+          "share": 5.41
+        },
+        {
+          "shortName": "PARTIDUL ROMÂNIA UNITĂ",
+          "share": 2.82
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/elections?election=parl-2016"
+    },
+    {
+      "id": "parl-2020",
+      "year": 2020,
+      "heldOn": "2020-12-06",
+      "topLists": [
+        {
+          "shortName": "PSD",
+          "share": 29.18
+        },
+        {
+          "shortName": "PNL",
+          "share": 25.43
+        },
+        {
+          "shortName": "ALIANȚA USR PLUS",
+          "share": 15.52
+        },
+        {
+          "shortName": "AUR",
+          "share": 9.17
+        },
+        {
+          "shortName": "UDMR",
+          "share": 5.8
+        },
+        {
+          "shortName": "PMP",
+          "share": 4.87
+        },
+        {
+          "shortName": "PRO România",
+          "share": 4.13
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/elections?election=parl-2020"
+    },
+    {
+      "id": "parl-2024",
+      "year": 2024,
+      "heldOn": "2024-12-01",
+      "topLists": [
+        {
+          "shortName": "PSD",
+          "share": 22.23
+        },
+        {
+          "shortName": "AUR",
+          "share": 18.23
+        },
+        {
+          "shortName": "PNL",
+          "share": 13.35
+        },
+        {
+          "shortName": "USR",
+          "share": 12.55
+        },
+        {
+          "shortName": "SOS RO",
+          "share": 7.44
+        },
+        {
+          "shortName": "POT",
+          "share": 6.53
+        },
+        {
+          "shortName": "UDMR",
+          "share": 6.41
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/elections?election=parl-2024"
+    }
+  ],
+  "partyEvents": [
+    {
+      "id": "formation-event-fdsn-splits-from-fsn-1992-04-07",
+      "date": "1992-04-07",
+      "eventType": "party_split",
+      "fromNames": [
+        "FSN"
+      ],
+      "toNames": [
+        "FDSN"
+      ],
+      "title": {
+        "ro": "FDSN se desprinde din FSN",
+        "en": "FDSN splits from FSN"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/fdsn"
+    },
+    {
+      "id": "formation-event-fsn-renamed-pd-1993-05-28",
+      "date": "1993-05-28",
+      "eventType": "party_renamed",
+      "fromNames": [
+        "FSN"
+      ],
+      "toNames": [
+        "PD"
+      ],
+      "title": {
+        "ro": "FSN devine Partidul Democrat",
+        "en": "FSN becomes the Democratic Party"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pd"
+    },
+    {
+      "id": "formation-event-pdsr-formed-1993-07-10",
+      "date": "1993-07-10",
+      "eventType": "party_renamed",
+      "fromNames": [
+        "FDSN"
+      ],
+      "toNames": [
+        "PDSR"
+      ],
+      "title": {
+        "ro": "FDSN devine PDSR",
+        "en": "FDSN becomes PDSR"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pdsr"
+    },
+    {
+      "id": "formation-event-pac-absorbed-into-pnl-1998-03-28",
+      "date": "1998-03-28",
+      "eventType": "party_absorbed",
+      "fromNames": [
+        "PAC"
+      ],
+      "toNames": [
+        "PNL"
+      ],
+      "title": {
+        "ro": "PAC este absorbit de PNL",
+        "en": "PAC absorbed into PNL"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pnl"
+    },
+    {
+      "id": "formation-event-psd-formed-2001-06-16",
+      "date": "2001-06-16",
+      "eventType": "party_merged",
+      "fromNames": [
+        "PDSR",
+        "PSDR"
+      ],
+      "toNames": [
+        "PSD"
+      ],
+      "title": {
+        "ro": "PDSR și PSDR formează PSD",
+        "en": "PDSR and PSDR form PSD"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/psd"
+    },
+    {
+      "id": "formation-event-apr-absorbed-into-pnl-2002-01-19",
+      "date": "2002-01-19",
+      "eventType": "party_absorbed",
+      "fromNames": [
+        "ApR"
+      ],
+      "toNames": [
+        "PNL"
+      ],
+      "title": {
+        "ro": "ApR fuzionează prin absorbție cu PNL",
+        "en": "ApR absorbed into PNL"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pnl"
+    },
+    {
+      "id": "formation-event-pur-renamed-pc-2005-05-07",
+      "date": "2005-05-07",
+      "eventType": "party_renamed",
+      "fromNames": [
+        "PUR"
+      ],
+      "toNames": [
+        "PC"
+      ],
+      "title": {
+        "ro": "PUR devine Partidul Conservator",
+        "en": "PUR becomes the Conservative Party"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pc"
+    },
+    {
+      "id": "formation-event-punr-absorbed-into-pc-2006-02-12",
+      "date": "2006-02-12",
+      "eventType": "party_absorbed",
+      "fromNames": [
+        "PUNR"
+      ],
+      "toNames": [
+        "PC"
+      ],
+      "title": {
+        "ro": "PUNR este absorbit de PC",
+        "en": "PUNR absorbed into PC"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pc"
+    },
+    {
+      "id": "formation-event-pdl-formed-2007-12-15",
+      "date": "2007-12-15",
+      "eventType": "party_merged",
+      "fromNames": [
+        "PD",
+        "PLD"
+      ],
+      "toNames": [
+        "PDL"
+      ],
+      "title": {
+        "ro": "PD și PLD formează PDL",
+        "en": "PD and PLD form PDL"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pdl"
+    },
+    {
+      "id": "formation-event-pin-absorbed-into-unpr-2011-12-15",
+      "date": "2011-12-15",
+      "eventType": "party_absorbed",
+      "fromNames": [
+        "PIN"
+      ],
+      "toNames": [
+        "UNPR"
+      ],
+      "title": {
+        "ro": "PIN fuzionează prin absorbție cu UNPR",
+        "en": "PIN absorbed into UNPR"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/unpr"
+    },
+    {
+      "id": "formation-event-plr-founded-2014-07-03",
+      "date": "2014-07-03",
+      "eventType": "party_split",
+      "fromNames": [
+        "PNL"
+      ],
+      "toNames": [
+        "PLR"
+      ],
+      "title": {
+        "ro": "PLR se desprinde din PNL",
+        "en": "PLR splits from PNL"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties"
+    },
+    {
+      "id": "formation-event-pdl-merged-into-pnl-2014-11-17",
+      "date": "2014-11-17",
+      "eventType": "party_merged",
+      "fromNames": [
+        "PDL"
+      ],
+      "toNames": [
+        "PNL"
+      ],
+      "title": {
+        "ro": "PDL fuzionează în PNL",
+        "en": "PDL merges into PNL"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pnl"
+    },
+    {
+      "id": "formation-event-alde-formed-2015-06-19",
+      "date": "2015-06-19",
+      "eventType": "party_merged",
+      "fromNames": [
+        "PLR",
+        "PC"
+      ],
+      "toNames": [
+        "ALDE"
+      ],
+      "title": {
+        "ro": "PLR și PC formează ALDE",
+        "en": "PLR and PC form ALDE"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/alde"
+    },
+    {
+      "id": "formation-event-ppdd-merged-into-unpr-2015-06-29",
+      "date": "2015-06-29",
+      "eventType": "party_absorbed",
+      "fromNames": [
+        "PP-DD"
+      ],
+      "toNames": [
+        "UNPR"
+      ],
+      "title": {
+        "ro": "PP-DD fuzionează în UNPR",
+        "en": "PP-DD merges into UNPR"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/unpr"
+    },
+    {
+      "id": "formation-event-plus-merged-into-usr-2021-04-16",
+      "date": "2021-04-16",
+      "eventType": "party_merged",
+      "fromNames": [
+        "PLUS"
+      ],
+      "toNames": [
+        "USR"
+      ],
+      "title": {
+        "ro": "PLUS fuzionează în USR",
+        "en": "PLUS merges into USR"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/usr"
+    },
+    {
+      "id": "formation-event-alde-absorbed-into-pnl-2022-03-22",
+      "date": "2022-03-22",
+      "eventType": "party_absorbed",
+      "fromNames": [
+        "ALDE"
+      ],
+      "toNames": [
+        "PNL"
+      ],
+      "title": {
+        "ro": "ALDE este absorbit de PNL",
+        "en": "ALDE absorbed into PNL"
+      },
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/parties/pnl"
+    }
+  ],
+  "budgetYears": [
+    {
+      "year": 2014,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii, Familiei, Protecției Sociale și Persoanelor Vârstnice",
+          "creditsMillionLei": 29699
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 19411
+        },
+        {
+          "name": "Ministerul Educației Naționale",
+          "creditsMillionLei": 8567
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 8399
+        },
+        {
+          "name": "Ministerul Sănătății",
+          "creditsMillionLei": 7958
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 6873
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2014"
+    },
+    {
+      "year": 2015,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii, Familiei, Protecției Sociale și Persoanelor Vârstnice",
+          "creditsMillionLei": 36721
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 23693
+        },
+        {
+          "name": "Ministerul Transporturilor",
+          "creditsMillionLei": 14827
+        },
+        {
+          "name": "Ministerul Educației și Cercetării Științifice",
+          "creditsMillionLei": 9134
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 8829
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 7357
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2015"
+    },
+    {
+      "year": 2016,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii, Familiei, Protecției Sociale și Persoanelor Vârstnice",
+          "creditsMillionLei": 33173
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 13443
+        },
+        {
+          "name": "Ministerul Transporturilor",
+          "creditsMillionLei": 11865
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 11694
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 11230
+        },
+        {
+          "name": "Ministerul Educației Naționale și Cercetării Științifice",
+          "creditsMillionLei": 10590
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2016"
+    },
+    {
+      "year": 2017,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii și Justiției Sociale",
+          "creditsMillionLei": 35801
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 17383
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 16322
+        },
+        {
+          "name": "Ministerul Transporturilor",
+          "creditsMillionLei": 13761
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 11287
+        },
+        {
+          "name": "Ministerul Educației Naționale",
+          "creditsMillionLei": 8243
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2017"
+    },
+    {
+      "year": 2018,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii și Justiției Sociale",
+          "creditsMillionLei": 31693
+        },
+        {
+          "name": "Ministerul Educației Naționale",
+          "creditsMillionLei": 23796
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 23522
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 18165
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 15312
+        },
+        {
+          "name": "Ministerul Transporturilor",
+          "creditsMillionLei": 9133
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2018"
+    },
+    {
+      "year": 2019,
+      "topMinistries": [
+        {
+          "name": "Ministerul Educației Naționale",
+          "creditsMillionLei": 33209
+        },
+        {
+          "name": "Ministerul Muncii și Justiției Sociale",
+          "creditsMillionLei": 27221
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 22863
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 20591
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 19075
+        },
+        {
+          "name": "Ministerul Transporturilor",
+          "creditsMillionLei": 13112
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2019"
+    },
+    {
+      "year": 2020,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii și Protecției Sociale",
+          "creditsMillionLei": 41911
+        },
+        {
+          "name": "Ministerul Educației și Cercetării",
+          "creditsMillionLei": 32876
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 23736
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 20193
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 18339
+        },
+        {
+          "name": "Ministerul Transporturilor, Infrastructurii și Comunicațiilor",
+          "creditsMillionLei": 12094
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2020"
+    },
+    {
+      "year": 2021,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii și Protecției Sociale",
+          "creditsMillionLei": 53779
+        },
+        {
+          "name": "Ministerul Educației",
+          "creditsMillionLei": 31123
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 26006
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 22746
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 21547
+        },
+        {
+          "name": "Ministerul Sănătății",
+          "creditsMillionLei": 17584
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2021"
+    },
+    {
+      "year": 2022,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii și Solidarității Sociale",
+          "creditsMillionLei": 56579
+        },
+        {
+          "name": "Ministerul Educației",
+          "creditsMillionLei": 32485
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 25913
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 24681
+        },
+        {
+          "name": "Ministerul Sănătății",
+          "creditsMillionLei": 24093
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 23692
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2022"
+    },
+    {
+      "year": 2023,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii și Solidarității Sociale",
+          "creditsMillionLei": 60983
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 38759
+        },
+        {
+          "name": "Ministerul Educației",
+          "creditsMillionLei": 37094
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 26344
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 25373
+        },
+        {
+          "name": "Ministerul Sănătății",
+          "creditsMillionLei": 23855
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2023"
+    },
+    {
+      "year": 2024,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii și Solidarității Sociale",
+          "creditsMillionLei": 75942
+        },
+        {
+          "name": "Ministerul Educației",
+          "creditsMillionLei": 61633
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 39545
+        },
+        {
+          "name": "Ministerul Transporturilor și Infrastructurii",
+          "creditsMillionLei": 30002
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 27987
+        },
+        {
+          "name": "Ministerul Agriculturii și Dezvoltării Rurale",
+          "creditsMillionLei": 26464
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2024"
+    },
+    {
+      "year": 2025,
+      "topMinistries": [
+        {
+          "name": "Ministerul Muncii, Familiei, Tineretului și Solidarității Sociale",
+          "creditsMillionLei": 96112
+        },
+        {
+          "name": "Ministerul Educației și Cercetării",
+          "creditsMillionLei": 64818
+        },
+        {
+          "name": "Ministerul Transporturilor și Infrastructurii",
+          "creditsMillionLei": 43266
+        },
+        {
+          "name": "Ministerul Apărării Naționale",
+          "creditsMillionLei": 42755
+        },
+        {
+          "name": "Ministerul Afacerilor Interne",
+          "creditsMillionLei": 34029
+        },
+        {
+          "name": "Ministerul Sănătății",
+          "creditsMillionLei": 28021
+        }
+      ],
+      "pageUrl": "https://cumvoteaza.ncmihai.dev/ro/budget?year=2025"
+    }
+  ],
+  "sources": [
+    {
+      "label": "CumVoteaza: Președinții României",
+      "url": "https://cumvoteaza.ncmihai.dev/ro/presidency/presidents"
+    },
+    {
+      "label": "CumVoteaza: Guvernele României",
+      "url": "https://cumvoteaza.ncmihai.dev/ro/governments"
+    },
+    {
+      "label": "CumVoteaza: Rezultatele alegerilor (AEP)",
+      "url": "https://cumvoteaza.ncmihai.dev/ro/elections"
+    },
+    {
+      "label": "CumVoteaza: Bugetul de stat (Ministerul Finanțelor / data.gov.ro)",
+      "url": "https://cumvoteaza.ncmihai.dev/ro/budget"
+    }
+  ]
+}

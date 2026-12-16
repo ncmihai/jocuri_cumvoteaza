@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Added
+
+- Milionarul politic (Political Millionaire): a 10-rung trivia game on public Romanian political records (presidents, governments, elections, censure motions, party history and sectoral ministry budgets), with two safety nets, three lifelines (50:50, archive clue, swap question), an optional `extraQuestions` hook, and illustrated stage and medallion assets.
+
 ## [0.1.0] - 2026-11-24
 
 ### Added

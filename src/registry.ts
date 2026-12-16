@@ -12,4 +12,15 @@ export const GAMES: readonly GameMeta[] = [
     style: "board",
     since: "0.1.0",
   },
+  {
+    slug: "milionar",
+    title: { ro: "Milionarul politic", en: "Political Millionaire" },
+    blurb: {
+      ro: "Zece întrebări din arhivele politicii românești, trei ajutoare și două praguri de siguranță.",
+      en: "Ten questions from the Romanian politics archives, three lifelines and two safety nets.",
+    },
+    minutes: 3,
+    style: "board",
+    since: "0.2.0",
+  },
 ];

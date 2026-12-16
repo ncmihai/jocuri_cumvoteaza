@@ -124,6 +124,17 @@ describe("kit.css", () => {
     expect(heading?.body).toMatch(/text-transform:\s*uppercase/);
     expect(heading?.body).toMatch(/font-weight:\s*800/);
   });
+
+  it("switches milionar mobile HUD to non-overlapping flow under 780px (Fix #7)", () => {
+    const mobileBlock = css.slice(css.indexOf("@media (max-width: 780px)"));
+    expect(mobileBlock).toMatch(/\.jc-milionar-hud[\s\S]*?position:\s*relative/);
+    expect(mobileBlock).toMatch(/\.jc-milionar-body[\s\S]*?margin-top:\s*0/);
+  });
+
+  it("gives revealed exact and missed answer states at least equal specificity to aria-pressed", () => {
+    expect(css).toMatch(/\.jc-root\s+\.jc-milionar-ans\.jc-milionar-ans--exact/);
+    expect(css).toMatch(/\.jc-root\s+\.jc-milionar-ans\.jc-milionar-ans--missed/);
+  });
 });
 
 describe("kit modules", () => {

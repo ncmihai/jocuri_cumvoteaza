@@ -2,7 +2,7 @@
 
 Mostre mici; setul complet e pe cumvoteaza.ncmihai.dev.
 
-Small samples; the full set is on cumvoteaza.ncmihai.dev. This folder is not a copy of the dataset: it holds three files, each small enough to read, so the games can be tried and tested.
+Small samples; the full set is on cumvoteaza.ncmihai.dev. This folder is not a copy of the dataset: it holds small files, each easy to read, so the games can be tried and tested.
 
 ## Cum au fost făcute / How they were made
 
@@ -50,6 +50,13 @@ These lines are not legal advice. When you reuse a sample, credit the sources in
 - **Origine / Origin:** voturile listelor din datele publice ale Autorității Electorale Permanente ([prezenta.roaep.ro](https://prezenta.roaep.ro/parlamentare01122024/)); mandatele din 2024 sunt numărate din listele aleșilor din procesele-verbale ale Biroului Electoral Central, publicate pe [legislatie.just.ro](https://legislatie.just.ro), cum spune pagina de metodologie. / List votes from the Permanent Electoral Authority's public data (prezenta.roaep.ro); the 2024 seats are counted from the lists of those elected in the Central Electoral Bureau's minutes, published on legislatie.just.ro, as the methodology page says.
 - **Condiții / Terms:** fișierele din 2024 vin de pe prezenta.roaep.ro; vezi mai sus ce spune pagina de metodologie despre ele. / The 2024 files come from prezenta.roaep.ro; see above what the methodology page says about them.
 - **Exportat / Exported:** 2026-11-24.
+
+### `milionar-sample.json`
+
+- **Ce conține / What it holds:** fapte publice compacte pentru **Milionarul politic** (38,3 kB): perioadele decretelor prezidențiale (11 intervale, inclusiv interimatele), guvernele României și partidele lor (36 de cabinete), rezultatele turului 2 al alegerilor prezidențiale (2009, 2014, 2019, 2025, fără scrutinul anulat din 2024), primele liste la parlamentare (2012, 2016, 2020, 2024), evenimente de redenumire/fuziune/absorbție/scindare a partidelor (16 repere) și top 6 ministere de resort după bugetul alocat (2014–2025, fără codul 65 „Acțiuni generale”). / Compact public facts for **Political Millionaire** (38.3 kB): presidential decree spans (11 runs, including acting terms), governments and governing parties (36 cabinets), presidential runoff results (2009, 2014, 2019, 2025, excluding the annulled 2024 round), top parliamentary lists (2012–2024), party lineage events (16 entries), and top 6 sectoral ministries by allocated budget (2014–2025, excluding code 65 “General actions”).
+- **Origine / Origin:** decretele Președintelui României ([legislatie.just.ro](https://legislatie.just.ro)), evidența guvernelor și a formațiunilor politice pe [cumvoteaza.ncmihai.dev](https://cumvoteaza.ncmihai.dev/ro/governments), rezultatele electorale ale AEP ([data.gov.ro](https://data.gov.ro) / [prezenta.roaep.ro](https://prezenta.roaep.ro)) și bugetul de stat al Ministerului Finanțelor de pe [data.gov.ro](https://data.gov.ro) (CC BY 4.0). / Presidential decrees (legislatie.just.ro), cumvoteaza's government and party records, AEP election datasets (data.gov.ro / prezenta.roaep.ro), and Ministry of Finance state budget datasets on data.gov.ro (CC BY 4.0).
+- **Condiții / Terms:** cele de mai sus pentru înregistrările oficiale publice, datele deschise AEP / Ministerul Finanțelor (CC BY 4.0 / OGL-ROU-1.0) și munca cumvoteaza. / Those above for official public records, AEP / Ministry of Finance open datasets (CC BY 4.0 / OGL-ROU-1.0), and cumvoteaza's work.
+- **Exportat / Exported:** 2026-12-16.
 
 ## Limite cunoscute / Known limits
 

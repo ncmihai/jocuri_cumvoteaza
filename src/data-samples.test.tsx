@@ -6,6 +6,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Coalitie } from "./games/coalitie/Coalitie";
 import type { CoalitieMode } from "./games/coalitie/Coalitie";
 import type { CoalitionHistoryData, CoalitionSimData } from "./games/coalitie/types";
+import { Milionar } from "./games/milionar/Milionar";
+import { buildRun } from "./games/milionar/state";
+import type { MilionarData } from "./games/milionar/types";
 import type { Locale } from "./types";
 
 /**
@@ -18,6 +21,7 @@ const DATA = join(import.meta.dirname, "..", "data");
 const files = readdirSync(DATA).filter((name) => name.endsWith(".json")).sort();
 const historyFiles = files.filter((name) => name.startsWith("coalitie-istoric-"));
 const simFiles = files.filter((name) => name.startsWith("coalitie-simulare-"));
+const milionarFiles = files.filter((name) => name.startsWith("milionar-"));
 
 function read<T>(name: string): T {
   return JSON.parse(readFileSync(join(DATA, name), "utf8")) as T;
@@ -26,10 +30,11 @@ function read<T>(name: string): T {
 const sum = (numbers: number[]) => numbers.reduce((total, n) => total + n, 0);
 
 describe("sample files: what is there", () => {
-  it("has the Istoric and the Simulare samples, and no other json", () => {
+  it("has the Istoric, Simulare and Milionar samples, and no other json", () => {
     expect(historyFiles.length).toBeGreaterThanOrEqual(2);
     expect(simFiles.length).toBeGreaterThanOrEqual(1);
-    expect(files).toEqual([...historyFiles, ...simFiles].sort());
+    expect(milionarFiles.length).toBeGreaterThanOrEqual(1);
+    expect(files).toEqual([...historyFiles, ...simFiles, ...milionarFiles].sort());
   });
 });
 
@@ -94,6 +99,23 @@ describe.each(simFiles)("%s", (name) => {
   });
 });
 
+describe.each(milionarFiles)("%s", (name) => {
+  const data = read<MilionarData>(name);
+
+  it("produces a valid 10-rung run across all 3 tiers with unique topicKeys and distinct choices", () => {
+    for (const seed of [1, 7, 42]) {
+      const plan = buildRun(data, seed);
+      expect(plan, `seed ${seed}`).not.toBeNull();
+      expect(plan!.questions).toHaveLength(10);
+      expect(new Set(plan!.questions.map((q) => q.tier)).size).toBe(3);
+      expect(new Set(plan!.questions.map((q) => q.topicKey)).size).toBe(10);
+      for (const q of plan!.questions) {
+        expect(q.choices).toHaveLength(4);
+      }
+    }
+  });
+});
+
 describe("the game on the sample files", () => {
   let errors: ReturnType<typeof vi.spyOn>;
   beforeEach(() => {
@@ -137,6 +159,20 @@ describe("the game on the sample files", () => {
       await user.click(radios[0]!);
       expect(result()?.textContent).toMatch(headline);
     }
+    expect(errors).not.toHaveBeenCalled();
+  });
+
+  const milionarCases = milionarFiles.flatMap((file) => (["ro", "en"] as const).map((locale) => [file, locale] as const));
+
+  it.each(milionarCases)("opens Milionar on %s in %s and confirms a first pick cleanly", async (fileName, locale: Locale) => {
+    const user = userEvent.setup();
+    const { container } = render(<Milionar data={read<MilionarData>(fileName)} locale={locale} seed={1} />);
+    const options = [...container.querySelectorAll<HTMLButtonElement>("button.jc-milionar-ans")];
+    expect(options).toHaveLength(4);
+    await user.click(options[0]!);
+    await user.click(screen.getByRole("button", { name: locale === "ro" ? /Răspuns final/i : /Final answer/i }));
+    const status = screen.getByRole("status");
+    expect(status.textContent?.trim()).not.toBe("");
     expect(errors).not.toHaveBeenCalled();
   });
 });

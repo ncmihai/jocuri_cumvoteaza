@@ -1,13 +1,14 @@
 import { StrictMode, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { Coalitie, GAMES } from "../src";
-import type { CoalitieMode, CoalitionHistoryData, CoalitionSimData, GameMeta, Locale } from "../src";
+import { Coalitie, GAMES, Milionar } from "../src";
+import type { CoalitieMode, CoalitionHistoryData, CoalitionSimData, GameMeta, Locale, MilionarData } from "../src";
 import "../src/kit/kit.css";
 import "./playground.css";
 import istoric2020 from "../data/coalitie-istoric-2020-2024.json";
 import istoric2024 from "../data/coalitie-istoric-2024-2028.json";
 import simulare2024 from "../data/coalitie-simulare-parl-2024.json";
+import milionarSample from "../data/milionar-sample.json";
 
 /*
  * The playground: a dev tool that runs every game of the registry on the sample files in data/.
@@ -57,6 +58,7 @@ function formatDate(iso: string, locale: Locale): string {
 // The JSON files come from the site's loaders unchanged, so they have the games' own data types.
 const HISTORY_SAMPLES = [istoric2024, istoric2020] as unknown as CoalitionHistoryData[];
 const SIM_SAMPLE = simulare2024 as unknown as CoalitionSimData;
+const MILIONAR_SAMPLE = milionarSample as unknown as MilionarData;
 
 /** The day the page says it is; read once, so every render agrees. */
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -121,6 +123,7 @@ function CoalitiePlayground({ locale }: { locale: Locale }) {
 /** The games the playground can open, by registry slug. */
 const MOUNTS: Record<string, (props: { locale: Locale }) => ReactNode> = {
   coalitie: CoalitiePlayground,
+  milionar: ({ locale }) => <Milionar data={MILIONAR_SAMPLE} locale={locale} />,
 };
 
 function slugFromHash(): string {
